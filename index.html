@@ -20,6 +20,8 @@
       --primary: #0f766e;
       --primary-hover: #0d625b;
       --primary-soft: #e6f4f2;
+      --blue-soft: #e0f2fe;
+      --blue-text: #0369a1;
       --accent: #d97706;
       --accent-soft: #fef3c7;
       --danger: #dc2626;
@@ -41,20 +43,13 @@
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
       font-size: 14px;
-      line-height: 1.5;
+      line-height: 1.55;
     }
+    button, input, select, textarea { font: inherit; color: inherit; }
 
-    button, input, select, textarea {
-      font: inherit;
-      color: inherit;
-    }
+    .app-shell { display: flex; min-height: 100vh; }
 
-    .app-shell {
-      display: flex;
-      min-height: 100vh;
-    }
-
-    /* Sidebar (Desktop) */
+    /* Sidebar */
     .sidebar {
       width: var(--nav-width);
       background: var(--surface);
@@ -66,449 +61,223 @@
       flex-direction: column;
       z-index: 30;
     }
-    .brand {
-      padding: 6px 10px 18px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 14px;
-    }
-    .brand-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .brand-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-    .nav-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      flex: 1;
-    }
+    .brand { padding: 6px 10px 18px; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
+    .brand-title { font-size: 16px; font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 8px; }
+    .brand-sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+    .nav-list { display: flex; flex-direction: column; gap: 6px; flex: 1; }
     .nav-btn {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 11px 12px;
-      border: none;
-      background: transparent;
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-      color: var(--text-muted);
-      font-weight: 500;
-      text-align: left;
+      display: flex; align-items: center; gap: 10px;
+      padding: 11px 12px; border: none; background: transparent;
+      border-radius: var(--radius-sm); cursor: pointer;
+      color: var(--text-muted); font-weight: 500; text-align: left;
       transition: all 0.15s ease;
     }
     .nav-btn svg { width: 19px; height: 19px; flex-shrink: 0; }
     .nav-btn:hover { background: var(--surface-alt); color: var(--text); }
-    .nav-btn.active {
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-weight: 600;
-    }
-    .sidebar-foot {
-      padding: 10px;
-      font-size: 12px;
-      color: var(--text-muted);
-      border-top: 1px solid var(--border);
-    }
+    .nav-btn.active { background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+    .sidebar-foot { padding: 10px; font-size: 12px; color: var(--text-muted); border-top: 1px solid var(--border); }
 
     /* Mobile Header & Bottom Nav */
     .mobile-header {
-      display: none;
-      position: sticky;
-      top: 0;
-      z-index: 25;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(8px);
+      display: none; position: sticky; top: 0; z-index: 25;
+      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
-      align-items: center;
-      justify-content: space-between;
+      align-items: center; justify-content: space-between;
     }
-    .mobile-header h1 {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--primary);
-    }
-    .mobile-badge {
-      font-size: 11px;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-weight: 600;
-    }
+    .mobile-header h1 { margin: 0; font-size: 16px; font-weight: 700; color: var(--primary); }
+    .mobile-badge { font-size: 11px; padding: 3px 8px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); font-weight: 600; }
     .bottom-nav {
-      display: none;
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 40;
-      background: rgba(255, 255, 255, 0.97);
-      backdrop-filter: blur(10px);
+      display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+      background: rgba(255, 255, 255, 0.97); backdrop-filter: blur(10px);
       border-top: 1px solid var(--border);
       padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
       grid-template-columns: repeat(5, 1fr);
     }
     .bottom-nav .nav-btn {
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: 3px;
-      padding: 6px 2px;
-      font-size: 11px;
-      text-align: center;
+      flex-direction: column; justify-content: center; align-items: center;
+      gap: 3px; padding: 6px 2px; font-size: 11px; text-align: center;
     }
     .bottom-nav .nav-btn svg { width: 20px; height: 20px; }
 
-    /* Main Content */
-    .main {
-      flex: 1;
-      margin-left: var(--nav-width);
-      padding: 24px 28px 40px;
-      max-width: 1180px;
-      width: 100%;
-    }
+    /* Main */
+    .main { flex: 1; margin-left: var(--nav-width); padding: 24px 28px 44px; max-width: 1180px; width: 100%; }
     .tab-panel { display: none; animation: fadeIn 0.18s ease; }
     .tab-panel.active { display: block; }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-    .page-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 12px;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
-    }
+    .page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
     .page-head h2 { margin: 0; font-size: 22px; font-weight: 700; }
     .page-head p { margin: 4px 0 0; color: var(--text-muted); font-size: 13px; }
 
-    /* Cards & Grid */
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
-      margin-bottom: 16px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px;
+      box-shadow: var(--shadow); margin-bottom: 16px;
     }
-    .card-title {
-      font-size: 15px;
-      font-weight: 700;
-      margin: 0 0 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
-    .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      box-shadow: var(--shadow);
-    }
+    .card-title { font-size: 15px; font-weight: 700; margin: 0 0 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); }
     .stat-label { font-size: 12px; color: var(--text-muted); }
     .stat-value { font-size: 24px; font-weight: 800; margin-top: 4px; color: var(--text); }
     .stat-value.primary { color: var(--primary); }
     .stat-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
 
-    /* Progress bar */
-    .progress-wrap {
-      background: var(--surface-alt);
-      border-radius: 999px;
-      height: 10px;
-      overflow: hidden;
-      margin: 10px 0 6px;
-    }
-    .progress-bar {
-      height: 100%;
-      background: linear-gradient(90deg, #0f766e, #14b8a6);
-      border-radius: 999px;
-      transition: width 0.25s ease;
-    }
+    .progress-wrap { background: var(--surface-alt); border-radius: 999px; height: 10px; overflow: hidden; margin: 10px 0 6px; }
+    .progress-bar { height: 100%; background: linear-gradient(90deg, #0f766e, #14b8a6); border-radius: 999px; transition: width 0.25s ease; }
 
-    /* Buttons */
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 9px 14px;
-      border-radius: var(--radius-sm);
-      border: 1px solid transparent;
-      font-weight: 600;
-      font-size: 13px;
-      cursor: pointer;
-      transition: all 0.15s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 14px; border-radius: var(--radius-sm); border: 1px solid transparent;
+      font-weight: 600; font-size: 13px; cursor: pointer; transition: all 0.15s ease;
     }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-hover); }
     .btn-outline { background: var(--surface); border-color: var(--border); color: var(--text); }
     .btn-outline:hover { background: var(--surface-alt); }
     .btn-soft { background: var(--primary-soft); color: var(--primary); }
+    .btn-blue { background: var(--blue-soft); color: var(--blue-text); }
     .btn-danger { background: var(--danger-soft); color: var(--danger); }
     .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
 
-    /* Forms */
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     .field { display: flex; flex-direction: column; gap: 4px; }
     .field label { font-size: 12px; font-weight: 600; color: var(--text-muted); }
     .field input, .field select, .field textarea {
-      width: 100%;
-      padding: 9px 11px;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      background: var(--surface);
-      outline: none;
-      transition: border-color 0.15s ease;
+      width: 100%; padding: 9px 11px; border: 1px solid var(--border);
+      border-radius: 9px; background: var(--surface); outline: none; transition: border-color 0.15s ease;
     }
     .field input:focus, .field select:focus, .field textarea:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+      border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
     }
     .field textarea { resize: vertical; min-height: 76px; }
     .full { grid-column: 1 / -1; }
 
     /* Calendar */
-    .cal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-    .cal-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
-      text-align: center;
-    }
-    .cal-weekday {
-      font-size: 11px;
-      color: var(--text-muted);
-      font-weight: 600;
-      padding: 4px 0;
-    }
+    .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; }
+    .cal-weekday { font-size: 11px; color: var(--text-muted); font-weight: 600; padding: 4px 0; }
     .cal-day {
-      aspect-ratio: 1;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      cursor: pointer;
-      position: relative;
-      user-select: none;
+      aspect-ratio: 1; border-radius: 10px; border: 1px solid var(--border); background: var(--surface);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-size: 13px; cursor: pointer; user-select: none;
     }
     .cal-day.empty { border: none; background: transparent; cursor: default; }
     .cal-day.today { border-color: var(--primary); border-width: 2px; font-weight: 700; }
-    .cal-day.checked {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-      font-weight: 700;
-    }
+    .cal-day.checked { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 700; }
     .cal-day.selected { box-shadow: 0 0 0 2px var(--accent); }
-    .cal-dot {
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: var(--accent);
-      margin-top: 2px;
-    }
+    .cal-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); margin-top: 2px; }
     .cal-day.checked .cal-dot { background: #fde68a; }
 
-    /* Chips & Badges */
+    /* Chips, Segmented Switch & Badges */
+    .seg-bar {
+      display: inline-flex; background: var(--surface-alt); padding: 4px;
+      border-radius: 12px; border: 1px solid var(--border); margin-bottom: 16px; gap: 4px;
+    }
+    .seg-btn {
+      border: none; background: transparent; padding: 8px 16px; border-radius: 9px;
+      font-weight: 600; font-size: 13px; color: var(--text-muted); cursor: pointer;
+    }
+    .seg-btn.active { background: var(--surface); color: var(--primary); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+
     .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .chip {
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-muted);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
+      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text-muted); font-size: 12px; font-weight: 600; cursor: pointer;
     }
-    .chip.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
+    .chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .badge { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
     .badge-todo { background: var(--surface-alt); color: var(--text-muted); }
     .badge-doing { background: var(--accent-soft); color: #92400e; }
     .badge-done { background: var(--success-soft); color: #065f46; }
     .badge-warn { background: var(--danger-soft); color: #991b1b; }
+    .badge-blue { background: var(--blue-soft); color: var(--blue-text); }
 
-    /* Curriculum list */
-    .book-card {
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: var(--surface);
-      margin-bottom: 12px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-    }
-    .book-header {
-      padding: 14px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-      background: var(--surface);
-      gap: 10px;
-    }
+    /* Curriculum */
+    .book-card { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); margin-bottom: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    .book-header { padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; background: var(--surface); gap: 10px; }
     .book-header:hover { background: #f8fbfa; }
     .book-title { font-weight: 700; font-size: 15px; }
     .book-meta { font-size: 12px; color: var(--text-muted); }
     .chapter-list { border-top: 1px solid var(--border); padding: 6px 12px; }
-    .chapter-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 6px;
-      border-bottom: 1px dashed var(--border);
-    }
+    .chapter-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 6px; border-bottom: 1px dashed var(--border); flex-wrap: wrap; }
     .chapter-row:last-child { border-bottom: none; }
-    .chapter-name { font-size: 13.5px; font-weight: 500; }
-    .chapter-sub { font-size: 11.5px; color: var(--text-muted); }
-    .status-btn {
-      border: none;
-      cursor: pointer;
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      min-width: 72px;
-      text-align: center;
-    }
+    .chapter-name { font-size: 13.5px; font-weight: 600; }
+    .chapter-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .status-btn { border: none; cursor: pointer; padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; min-width: 70px; text-align: center; }
 
-    /* Weakness list */
-    .weak-item {
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 14px;
-      margin-bottom: 10px;
-      background: var(--surface);
+    /* Quiz Card & Literature (Matched to user's clean interactive card UI) */
+    .lit-card {
+      background: #f8fbfa; border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px 18px; margin-bottom: 16px;
     }
+    .lit-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+    .lit-item { padding-bottom: 10px; border-bottom: 1px dashed var(--border); }
+    .lit-item:last-child { padding-bottom: 0; border-bottom: none; }
+    .lit-link {
+      color: var(--text); font-weight: 700; font-size: 14px;
+      text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #94a3b8;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .lit-link:hover { color: var(--primary); text-decoration-color: var(--primary); }
+    .lit-meta { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+    .lit-takeaway { font-size: 12.5px; color: #134e4a; margin-top: 4px; background: var(--primary-soft); padding: 6px 10px; border-radius: 8px; }
+
+    .quiz-sheet {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 20px; box-shadow: var(--shadow); margin-bottom: 16px;
+    }
+    .quiz-sheet-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 16px; flex-wrap: wrap;
+    }
+    .quiz-sheet-title { font-size: 16px; font-weight: 800; color: var(--text); }
+    .q-block { padding: 16px 0; border-bottom: 1px solid #eef2f1; }
+    .q-block:first-of-type { padding-top: 4px; }
+    .q-block:last-of-type { border-bottom: none; padding-bottom: 4px; }
+    .q-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 6px; white-space: pre-line; }
+    .q-hint { font-size: 12.5px; color: var(--text-muted); margin-bottom: 10px; }
+    .q-input {
+      width: 100%; min-height: 92px; padding: 12px 14px;
+      border: 1.5px solid #d5e0de; border-radius: 12px;
+      background: #ffffff; font-size: 14px; line-height: 1.6; outline: none;
+      resize: vertical; transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .q-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.1); }
+    .q-input.filled { border-color: #99d5cd; background: #fcfffe; }
+    .q-tools { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+    .q-ref {
+      display: none; margin-top: 10px; padding: 12px 14px; border-radius: 10px;
+      background: #f0fdfa; border: 1px solid #b8deda; font-size: 13px; color: #134e4a; white-space: pre-line;
+    }
+    .q-ref.open { display: block; }
+
+    /* Weakness */
+    .weak-item { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px; margin-bottom: 10px; background: var(--surface); }
     .weak-item.mastered { opacity: 0.72; background: #fafcfb; }
-    .weak-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
+    .weak-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
     .weak-title { font-weight: 700; font-size: 14.5px; }
     .weak-body { font-size: 13px; color: var(--text-muted); margin-top: 6px; white-space: pre-wrap; }
-    .weak-foot {
-      margin-top: 10px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 12px;
-      color: var(--text-muted);
-    }
+    .weak-foot { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--text-muted); }
 
-    /* Calculator results */
-    .result-box {
-      background: var(--primary-soft);
-      border: 1px solid #b8deda;
-      border-radius: var(--radius-sm);
-      padding: 14px;
-      margin-top: 14px;
-    }
-    .result-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-    .res-item {
-      background: rgba(255, 255, 255, 0.85);
-      border-radius: 8px;
-      padding: 10px 12px;
-    }
+    /* Calculator */
+    .result-box { background: var(--primary-soft); border: 1px solid #b8deda; border-radius: var(--radius-sm); padding: 14px; margin-top: 14px; }
+    .result-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .res-item { background: rgba(255, 255, 255, 0.85); border-radius: 8px; padding: 10px 12px; }
     .res-label { font-size: 11.5px; color: var(--text-muted); }
     .res-val { font-size: 17px; font-weight: 800; color: var(--primary); margin-top: 2px; }
     .res-val.neg { color: var(--danger); }
     .res-val.warn { color: var(--accent); }
-    .calc-note {
-      margin-top: 10px;
-      font-size: 12.5px;
-      color: #134e4a;
-      line-height: 1.5;
-    }
-    .snapshot-item {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      background: #fafcfb;
-    }
+    .calc-note { margin-top: 10px; font-size: 12.5px; color: #134e4a; line-height: 1.5; }
+    .snapshot-item { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; background: #fafcfb; }
 
     /* Toast */
     .toast {
-      position: fixed;
-      left: 50%;
-      bottom: calc(80px + env(safe-area-inset-bottom));
-      transform: translateX(-50%) translateY(20px);
-      background: #152220;
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.2s ease;
-      z-index: 100;
-      max-width: 90vw;
-      text-align: center;
+      position: fixed; left: 50%; bottom: calc(80px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(20px); background: #152220; color: #fff;
+      padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      opacity: 0; pointer-events: none; transition: all 0.2s ease; z-index: 100; max-width: 90vw; text-align: center;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
@@ -516,19 +285,15 @@
       .sidebar { display: none; }
       .mobile-header { display: flex; }
       .bottom-nav { display: grid; }
-      .main {
-        margin-left: 0;
-        padding: 14px 12px calc(var(--mobile-nav-h) + 28px + env(safe-area-inset-bottom));
-      }
+      .main { margin-left: 0; padding: 14px 12px calc(var(--mobile-nav-h) + 28px + env(safe-area-inset-bottom)); }
       .grid-4 { grid-template-columns: repeat(2, 1fr); }
       .grid-2 { grid-template-columns: 1fr; }
       .form-grid { grid-template-columns: 1fr; }
       .result-grid { grid-template-columns: 1fr; }
       .page-head h2 { font-size: 19px; }
+      .quiz-sheet { padding: 15px; }
     }
-    @media (min-width: 861px) {
-      .toast { bottom: 28px; }
-    }
+    @media (min-width: 861px) { .toast { bottom: 28px; } }
   </style>
 </head>
 <body>
@@ -538,18 +303,15 @@
   </header>
 
   <div class="app-shell">
-    <!-- Desktop Sidebar -->
     <aside class="sidebar">
       <div class="brand">
         <div class="brand-title">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
-            <path d="M2 17l10 5 10-5"/>
-            <path d="M2 12l10 5 10-5"/>
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
           </svg>
           配方师成长 Pro
         </div>
-        <div class="brand-sub">6 个月强化计划 · 本地离线可用</div>
+        <div class="brand-sub">6 个月强化 · 题库 & 2026 文献</div>
       </div>
       <nav class="nav-list" id="desktopNav">
         <button class="nav-btn active" data-tab="dashboard">
@@ -558,7 +320,7 @@
         </button>
         <button class="nav-btn" data-tab="curriculum">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-          教材目录
+          目录与题库
         </button>
         <button class="nav-btn" data-tab="weakness">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
@@ -573,19 +335,21 @@
           复盘备份
         </button>
       </nav>
-      <div class="sidebar-foot">数据自动保存在当前设备浏览器<br/>换设备请用「复盘备份」JSON 同步</div>
+      <div class="sidebar-foot">作答与打卡自动保存本地<br/>跨设备用「复盘备份」JSON 同步</div>
     </aside>
 
-    <!-- Main Area -->
     <main class="main">
       <!-- Tab 1: Dashboard -->
       <section class="tab-panel active" id="tab-dashboard">
         <div class="page-head">
           <div>
             <h2>今日学习看板</h2>
-            <p>主线课程 + 专题拓展 + 越南禽料配方实战 · 目标 180 天</p>
+            <p>主线教材 + 章节答题卡 + 最新文献 + 越南禽料实战 · 目标 180 天</p>
           </div>
-          <button class="btn btn-primary" id="quickCheckBtn">今日一键打卡</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-soft" id="goTodayQuizBtn">去做第6.1节答题卡 →</button>
+            <button class="btn btn-primary" id="quickCheckBtn">今日一键打卡</button>
+          </div>
         </div>
 
         <div class="grid-4">
@@ -602,12 +366,12 @@
           <div class="stat-card">
             <div class="stat-label">已完成章节</div>
             <div class="stat-value" id="statChapters">0 / 0</div>
-            <div class="stat-sub" id="statDoing">进行中：—</div>
+            <div class="stat-sub" id="statQuizDone">答题进度：0 / 0 题</div>
           </div>
           <div class="stat-card">
             <div class="stat-label">待复习薄弱点</div>
             <div class="stat-value" id="statWeak">0</div>
-            <div class="stat-sub">点击薄弱点本巩固</div>
+            <div class="stat-sub">答错题可一键收录</div>
           </div>
         </div>
 
@@ -628,9 +392,7 @@
               <button class="btn btn-outline btn-sm" id="nextMonthBtn">下月</button>
             </div>
             <div class="cal-grid" id="calGrid"></div>
-            <div style="margin-top:10px;font-size:11.5px;color:var(--text-muted);">
-              点击任意日期可查看或补录当天打卡与笔记；橙色圆点表示有笔记。
-            </div>
+            <div style="margin-top:10px;font-size:11.5px;color:var(--text-muted);">点击任意日期查看或补录笔记；橙色圆点表示当天已写复盘。</div>
           </div>
 
           <div class="card">
@@ -650,7 +412,7 @@
               <div class="field full">
                 <label>今日总结（3 句话收获 / 疑问）</label>
                 <textarea id="dayNote" placeholder="1. 纠偏的旧认知...
-2. 能用到当前配方或试验的点...
+2. 能马上核对厂里配方或品控的点...
 3. 仍有疑问的地方..."></textarea>
               </div>
             </div>
@@ -662,50 +424,96 @@
         </div>
       </section>
 
-      <!-- Tab 2: Curriculum -->
+      <!-- Tab 2: Curriculum + Interactive Quiz & Literature -->
       <section class="tab-panel" id="tab-curriculum">
         <div class="page-head">
           <div>
-            <h2>教材与专题进度目录</h2>
-            <p>点击右侧状态标签切换：未开始 → 进行中 → 已完成</p>
+            <h2>教材目录、章节答题卡与最新文献</h2>
+            <p>随时切换章节刷题、查阅 2024–2026 前沿文献，作答完可一键复制发给 Gemini 批改</p>
           </div>
-          <button class="btn btn-primary" id="openAddChapterBtn">+ 新增章节</button>
+          <button class="btn btn-outline btn-sm" id="openAddChapterBtn">+ 新增章节</button>
         </div>
 
-        <div class="chip-row" id="curriculumFilter">
-          <button class="chip active" data-filter="all">全部</button>
-          <button class="chip" data-filter="doing">进行中</button>
-          <button class="chip" data-filter="todo">未开始</button>
-          <button class="chip" data-filter="done">已完成</button>
+        <div class="seg-bar" id="currSubSwitch">
+          <button class="seg-btn active" data-sub="quiz">章节答题卡 & 最新文献</button>
+          <button class="seg-btn" data-sub="books">教材进度目录</button>
         </div>
 
-        <div class="card" id="addChapterCard" style="display:none;">
-          <div class="card-title">新增自定义章节或专题</div>
-          <div class="form-grid">
-            <div class="field">
-              <label>所属教材 / 模块</label>
-              <select id="newChapBook"></select>
+        <!-- Sub-view A: Quiz & Literature -->
+        <div id="sub-quiz">
+          <div class="card" style="padding:14px 16px;">
+            <div style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
+              <div style="flex:1;min-width:220px;">
+                <label style="display:block;font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:4px;">选择当前练习章节</label>
+                <select id="quizChapterSelect" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:10px;font-weight:600;background:#fff;"></select>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-top:16px;">
+                <button class="btn btn-soft btn-sm" id="toggleAllRefBtn">展开/收起全部参考要点</button>
+                <button class="btn btn-primary btn-sm" id="copyQuizBtn">复制本章答案发 Gemini 批改</button>
+              </div>
             </div>
-            <div class="field">
-              <label>初始状态</label>
-              <select id="newChapStatus">
-                <option value="todo">未开始</option>
-                <option value="doing">进行中</option>
-                <option value="done">已完成</option>
-              </select>
-            </div>
-            <div class="field full">
-              <label>章节标题</label>
-              <input type="text" id="newChapTitle" placeholder="例如：专题：越南雨季霉菌毒素吸附剂选型对比" />
-            </div>
+            <div class="chip-row" id="quizQuickChips" style="margin:12px 0 0;"></div>
           </div>
-          <div style="display:flex;gap:8px;margin-top:12px;">
-            <button class="btn btn-primary" id="confirmAddChapterBtn">添加</button>
-            <button class="btn btn-outline" id="cancelAddChapterBtn">取消</button>
+
+          <div id="quizLitContainer"></div>
+          <div id="quizSheetContainer"></div>
+
+          <div class="card" id="addCustomQCard" style="display:none;">
+            <div class="card-title">给当前章节新增一道自定义练习题</div>
+            <div class="form-grid">
+              <div class="field">
+                <label>题型标签</label>
+                <input type="text" id="cqTag" placeholder="如：课前复习 / 计算实战 / 现场诊断" />
+              </div>
+              <div class="field">
+                <label>答题提示（可选）</label>
+                <input type="text" id="cqHint" placeholder="如：从酶活、底物和成本三个角度回答" />
+              </div>
+              <div class="field full">
+                <label>题目内容</label>
+                <textarea id="cqQuestion" placeholder="输入或粘贴新题目..."></textarea>
+              </div>
+              <div class="field full">
+                <label>参考要点 / 解析（可选）</label>
+                <textarea id="cqRef" placeholder="可先留空，批改后再补录标准答案..."></textarea>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:12px;">
+              <button class="btn btn-primary btn-sm" id="saveCustomQBtn">保存题目</button>
+              <button class="btn btn-outline btn-sm" id="cancelCustomQBtn">取消</button>
+            </div>
           </div>
         </div>
 
-        <div id="curriculumList"></div>
+        <!-- Sub-view B: Books & Chapters -->
+        <div id="sub-books" style="display:none;">
+          <div class="chip-row" id="curriculumFilter">
+            <button class="chip active" data-filter="all">全部</button>
+            <button class="chip" data-filter="doing">进行中</button>
+            <button class="chip" data-filter="todo">未开始</button>
+            <button class="chip" data-filter="done">已完成</button>
+          </div>
+
+          <div class="card" id="addChapterCard" style="display:none;">
+            <div class="card-title">新增自定义章节或专题</div>
+            <div class="form-grid">
+              <div class="field"><label>所属教材 / 模块</label><select id="newChapBook"></select></div>
+              <div class="field">
+                <label>初始状态</label>
+                <select id="newChapStatus">
+                  <option value="todo">未开始</option><option value="doing">进行中</option><option value="done">已完成</option>
+                </select>
+              </div>
+              <div class="field full"><label>章节标题</label><input type="text" id="newChapTitle" placeholder="例如：专题：越南雨季霉菌毒素吸附剂选型对比" /></div>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:12px;">
+              <button class="btn btn-primary" id="confirmAddChapterBtn">添加</button>
+              <button class="btn btn-outline" id="cancelAddChapterBtn">取消</button>
+            </div>
+          </div>
+
+          <div id="curriculumList"></div>
+        </div>
       </section>
 
       <!-- Tab 3: Weakness Log -->
@@ -713,7 +521,7 @@
         <div class="page-head">
           <div>
             <h2>薄弱点与易混错题本</h2>
-            <p>记录练习错题、公式盲区和现场容易踩坑的知识点</p>
+            <p>记录练习错题、公式盲区和现场踩坑点；答题卡里也可一键收录</p>
           </div>
           <button class="btn btn-primary" id="openAddWeakBtn">+ 新增薄弱点</button>
         </div>
@@ -725,26 +533,14 @@
             <div class="field">
               <label>所属教材 / 主题</label>
               <select id="weakBook">
-                <option value="动物营养学">动物营养学</option>
-                <option value="饲料学">饲料学</option>
-                <option value="家禽营养">家禽营养</option>
-                <option value="饲料分析及质量检测">饲料分析及质量检测</option>
-                <option value="家禽生产学">家禽生产学</option>
-                <option value="专题拓展">专题拓展</option>
+                <option value="动物营养学">动物营养学</option><option value="饲料学">饲料学</option>
+                <option value="家禽营养">家禽营养</option><option value="饲料分析及质量检测">饲料分析及质量检测</option>
+                <option value="家禽生产学">家禽生产学</option><option value="专题拓展">专题拓展</option>
               </select>
             </div>
-            <div class="field">
-              <label>标签（逗号分隔）</label>
-              <input type="text" id="weakTags" placeholder="如：NSP, 配方计算, 油脂" />
-            </div>
-            <div class="field full">
-              <label>知识点 / 易错点标题</label>
-              <input type="text" id="weakTitle" placeholder="如：木质素不属于碳水化合物或 NSP" />
-            </div>
-            <div class="field full">
-              <label>正确理解 / 纠偏笔记</label>
-              <textarea id="weakDetail" placeholder="写清楚为什么容易错、正确机制及实战应用..."></textarea>
-            </div>
+            <div class="field"><label>标签（逗号分隔）</label><input type="text" id="weakTags" placeholder="如：NSP, 油脂, 配方计算" /></div>
+            <div class="field full"><label>知识点 / 易错点标题</label><input type="text" id="weakTitle" placeholder="如：木质素不属于碳水化合物或 NSP" /></div>
+            <div class="field full"><label>正确理解 / 纠偏笔记</label><textarea id="weakDetail" placeholder="写清楚正确机制及实战应用..."></textarea></div>
           </div>
           <div style="display:flex;gap:8px;margin-top:12px;">
             <button class="btn btn-primary" id="saveWeakBtn">保存</button>
@@ -754,7 +550,7 @@
 
         <div class="card" style="padding:12px 14px;">
           <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-            <input type="text" id="weakSearch" placeholder="搜索关键词（如：NFE、乳糖、木聚糖酶、PV）" style="flex:1;min-width:180px;padding:8px 11px;border:1px solid var(--border);border-radius:9px;" />
+            <input type="text" id="weakSearch" placeholder="搜索关键词（如：NFE、木聚糖酶、PV、热增耗）" style="flex:1;min-width:180px;padding:8px 11px;border:1px solid var(--border);border-radius:9px;" />
             <div class="chip-row" style="margin:0;" id="weakFilter">
               <button class="chip active" data-filter="all">全部</button>
               <button class="chip" data-filter="open">待复习</button>
@@ -766,7 +562,7 @@
         <div id="weakList"></div>
       </section>
 
-      <!-- Tab 4: Calculator Toolbox -->
+      <!-- Tab 4: Calculators -->
       <section class="tab-panel" id="tab-calc">
         <div class="page-head">
           <div>
@@ -782,7 +578,6 @@
           <button class="chip" data-calc="fcr">FCR增重成本对比</button>
         </div>
 
-        <!-- Calc 1: Wheat/DDGS Substitution -->
         <div class="card calc-pane" id="calc-wheat">
           <div class="card-title">
             <span>小麦 / DDGS 替代玉米补能与酶盈亏平衡</span>
@@ -790,7 +585,7 @@
           </div>
           <div class="form-grid">
             <div class="field"><label>替代比例（%，如10%=100kg/吨）</label><input type="number" step="0.1" id="w_pct" value="10" /></div>
-            <div class="field"><label>被替代原料（玉米）AME (kcal/kg)</label><input type="number" id="w_cornAme" value="3300" /></div>
+            <div class="field"><label>玉米 AME (kcal/kg)</label><input type="number" id="w_cornAme" value="3300" /></div>
             <div class="field"><label>玉米单价 (VND/kg)</label><input type="number" id="w_cornPrice" value="6800" /></div>
             <div class="field"><label>替代原料单价 (VND/kg)</label><input type="number" id="w_altPrice" value="6200" /></div>
             <div class="field"><label>不加酶有效 AME (kcal/kg)</label><input type="number" id="w_altAmeNo" value="3050" /></div>
@@ -808,12 +603,9 @@
             <div class="field"><label>豆粕 CP (%)</label><input type="number" step="0.1" id="w_sbmCp" value="46.0" /></div>
           </div>
           <div class="result-box" id="res-wheat"></div>
-          <div style="margin-top:12px;">
-            <button class="btn btn-primary btn-sm" onclick="saveSnapshot('wheat')">保存当前测算快照</button>
-          </div>
+          <div style="margin-top:12px;"><button class="btn btn-primary btn-sm" data-save-snap="wheat">保存当前测算快照</button></div>
         </div>
 
-        <!-- Calc 2: NFE & Starch Gap -->
         <div class="card calc-pane" id="calc-nfe" style="display:none;">
           <div class="card-title">
             <span>NFE（无氮浸出物）与淀粉缺口诊断</span>
@@ -832,12 +624,9 @@
             <div class="field full"><label>实测总淀粉 (%)</label><input type="number" step="0.1" id="n_starch" value="5.0" /></div>
           </div>
           <div class="result-box" id="res-nfe"></div>
-          <div style="margin-top:12px;">
-            <button class="btn btn-primary btn-sm" onclick="saveSnapshot('nfe')">保存当前测算快照</button>
-          </div>
+          <div style="margin-top:12px;"><button class="btn btn-primary btn-sm" data-save-snap="nfe">保存当前测算快照</button></div>
         </div>
 
-        <!-- Calc 3: Starch Digestibility Drop -->
         <div class="card calc-pane" id="calc-starch" style="display:none;">
           <div class="card-title"><span>淀粉消化率下降隐性成本测算</span></div>
           <div class="form-grid">
@@ -850,12 +639,9 @@
             <div class="field full"><label>豆油与玉米价差 (VND/kg)</label><input type="number" id="s_oilDiff" value="21200" /></div>
           </div>
           <div class="result-box" id="res-starch"></div>
-          <div style="margin-top:12px;">
-            <button class="btn btn-primary btn-sm" onclick="saveSnapshot('starch')">保存当前测算快照</button>
-          </div>
+          <div style="margin-top:12px;"><button class="btn btn-primary btn-sm" data-save-snap="starch">保存当前测算快照</button></div>
         </div>
 
-        <!-- Calc 4: FCR Gain Cost -->
         <div class="card calc-pane" id="calc-fcr" style="display:none;">
           <div class="card-title"><span>每公斤增重饲料成本与临界 FCR 对比</span></div>
           <div class="form-grid">
@@ -874,9 +660,7 @@
             </div>
           </div>
           <div class="result-box" id="res-fcr"></div>
-          <div style="margin-top:12px;">
-            <button class="btn btn-primary btn-sm" onclick="saveSnapshot('fcr')">保存当前测算快照</button>
-          </div>
+          <div style="margin-top:12px;"><button class="btn btn-primary btn-sm" data-save-snap="fcr">保存当前测算快照</button></div>
         </div>
 
         <div class="card">
@@ -893,7 +677,7 @@
         <div class="page-head">
           <div>
             <h2>复盘汇总与数据备份</h2>
-            <p>一键打包学习进度、薄弱点与最新测算快照，发给 Gemini 批改或归档</p>
+            <p>一键打包学习进度、答题记录、薄弱点与测算快照，发给 Gemini 批改或跨端同步</p>
           </div>
         </div>
 
@@ -908,7 +692,7 @@
         <div class="card">
           <div class="card-title">JSON 备份与跨设备同步</div>
           <p style="margin:0 0 12px;font-size:13px;color:var(--text-muted);">
-            静态网页的数据保存在当前设备的浏览器中。电脑与 iPhone 之间同步时，先在一端导出 JSON，发到另一端导入即可还原全部打卡、章节、薄弱点与快照。
+            全部打卡、答题卡作答、自定义题目、薄弱点与快照均保存在当前浏览器中；电脑与 iPhone 同步时用下方导出/导入 JSON 即可。
           </p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
             <button class="btn btn-primary" id="exportJsonBtn">导出 JSON 备份</button>
@@ -923,7 +707,6 @@
     </main>
   </div>
 
-  <!-- Mobile Bottom Nav -->
   <nav class="bottom-nav" id="mobileNav">
     <button class="nav-btn active" data-tab="dashboard">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
@@ -931,7 +714,7 @@
     </button>
     <button class="nav-btn" data-tab="curriculum">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-      目录
+      题库
     </button>
     <button class="nav-btn" data-tab="weakness">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
@@ -958,7 +741,8 @@
       const day = String(d.getDate()).padStart(2, '0');
       return `${y}-${m}-${day}`;
     }
-   function escapeHtml(str) {
+
+    function escapeHtml(str) {
       const a = '&';
       return String(str ?? '')
         .replace(/&/g, a + 'amp;')
@@ -967,13 +751,429 @@
         .replace(/"/g, a + 'quot;')
         .replace(/'/g, a + '#39;');
     }
+
     function fmtNum(n, digits = 0) {
       if (!Number.isFinite(n)) return '0';
-      return n.toLocaleString('zh-CN', {
-        minimumFractionDigits: digits,
-        maximumFractionDigits: digits
-      });
+      return n.toLocaleString('zh-CN', { minimumFractionDigits: digits, maximumFractionDigits: digits });
     }
+
+    /* Built-in chapter question banks & latest 2024-2026 peer-reviewed literature */
+    const BUILTIN_QUIZZES = {
+      'an-4': {
+        title: '第4章 蛋白质营养、低蛋白日粮与 SID 氨基酸答题卡',
+        short: '4 蛋白/SID',
+        book: '动物营养学',
+        literature: [
+          {
+            title: '2025年肉鸡低蛋白日粮中非必需氨基酸作用最新综述',
+            journal: 'Siegert et al. · Nutrition Research Reviews (2025)',
+            url: 'https://www.cambridge.org/core/journals/nutrition-research-reviews/article/relevance-of-nonessential-amino-acids-in-low-crude-protein-diets-for-broiler-chickens-an-updated-review/A981B10B82FBC195C1D4C439EB93B909',
+            takeaway: '降低粗蛋白可减少尿酸合成耗能（产生能量节约效应），但必须补足甘氨酸等价物（Gly+Ser）并防范低蛋白引发的体脂过度沉积。'
+          },
+          {
+            title: '2026年家禽低蛋白日粮能量–蛋白–氨基酸协同优化综述',
+            journal: 'Agriculture · MDPI (2026)',
+            url: 'https://www.mdpi.com/2077-0472/16/14/1563',
+            takeaway: '减蛋白配方失败的主因往往不是单一必需氨基酸不足，而是未同步校正直链能量、非必需氮池与电解质平衡（DEB）。'
+          }
+        ],
+        questions: [
+          {
+            id: 'q-an4-1',
+            tag: '概念辨析',
+            q: '商业禽料配方为什么必须用 SID（标准回肠可消化）氨基酸，而不是总氨基酸或表观可消化（AID）氨基酸？',
+            hint: '从内源氨基酸损失、可加性以及菜粕/DDGS/羽毛粉等杂粕评估角度回答。',
+            ref: '总氨基酸不反映消化率差异；AID 受采食量与基础内源损失影响，在原料间缺乏可加性；SID 扣除了基础内源损失，具备线性可加性，特别适合引入玉米 DDGS、双低菜粕、肉骨粉、水解羽毛粉等消化率偏低原料时精准定值。'
+          },
+          {
+            id: 'q-an4-2',
+            tag: '理想蛋白',
+            q: '以 Lai Ho 黄羽肉鸡为例，为什么把蛋氨酸+胱氨酸（Met+Cys）放在除赖氨酸外最优先监控的位置？若羽毛干枯或啄羽，除含硫氨基酸外还需查哪些氨基酸？',
+            hint: '结合羽毛角蛋白组成与换羽阶段回答。',
+            ref: '羽毛角蛋白富含胱氨酸（二硫键维持羽轴强度），黄羽肉鸡 40–90 日龄经历二次换羽且追求卖相，对 SID Met+Cys/Lys 比值敏感；同时精氨酸（Arg）、缬氨酸（Val）、异亮氨酸（Ile）和苏氨酸（Thr）也与羽毛生长及皮肤屏障密切相关。'
+          },
+          {
+            id: 'q-an4-3',
+            tag: '低蛋白配方',
+            q: '根据 2025 年最新综述，肉鸡日粮粗蛋白下调 1.5–2.0 个百分点后，为什么在保证必需氨基酸平衡的前提下，仍可能出现腹脂率上升？配方端应如何应对？',
+            hint: '从尿酸排泄耗能降低（净能相对升高）和非必需氮（Gly+Ser）角度回答。',
+            ref: '多余氮合成尿酸排泄耗能很高；降 CP 后热增耗下降、净能（NE）相对变多，若维持原 AME 不降，多余净能易转成腹脂。应对：适度微调日粮 AME/NE、核查 Gly+Ser 下限，并关注钾离子下降导致的 DEB 变化。'
+          },
+          {
+            id: 'q-an4-4',
+            tag: '原料实战',
+            q: '在水解羽毛粉和肉骨粉替代部分 46% 豆粕时，仅看粗蛋白（CP）为什么极易导致鸡群掉长速？',
+            hint: '从加工过热损伤、SID 赖氨酸/蛋氨酸消化率及氨基酸不平衡回答。',
+            ref: '羽毛粉 CP 高达 80% 以上但赖氨酸、蛋氨酸、组氨酸极低且过热加工会使 SID 暴跌；肉骨粉含大量胶原蛋白（甘/脯氨酸高、色氨酸和含硫氨基酸低）且灰分高。必须按低估后的 SID 氨基酸入库并严控上限。'
+          }
+        ]
+      },
+      'an-5-1': {
+        title: '第5章第1节 碳水化合物分类、淀粉结构与 NFE 答题卡',
+        short: '5.1 碳水/NFE',
+        book: '动物营养学',
+        literature: [
+          {
+            title: '2026年家禽日粮纤维与生产性能综述（含碳水化合物与纤维分类体系）',
+            journal: 'PMC Open Access Review (2026)',
+            url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12963206/',
+            takeaway: '现代家禽营养已从粗纤维（CF）转向总日粮纤维（TDF = 可溶性 NSP + 不溶性 NSP + 木质素），区分细胞壁物理效应与抗营养黏度效应。'
+          }
+        ],
+        questions: [
+          {
+            id: 'q-an51-1',
+            tag: '结构基础',
+            q: '直链淀粉和支链淀粉在结构上最主要的区别是什么？这对家禽消化速度有什么影响？',
+            hint: '从糖苷键（α-1,4 与 α-1,6）和分支结构回答。',
+            ref: '直链淀粉以 α-1,4 糖苷键线性连接，空间易螺旋紧缩且易回生，酶作用位点少，消化较慢；支链淀粉在 α-1,4 主链基础上每 20–30 个葡萄糖单位就有 α-1,6 糖苷键分支，非还原端多、易糊化，胰淀粉酶进攻位点多，消化更快。'
+          },
+          {
+            id: 'q-an51-2',
+            tag: '概念辨析',
+            q: '为什么说木质素既不属于碳水化合物，也不属于非淀粉多糖（NSP），但在 NDF/ADF 体系里却被算作纤维成分？',
+            hint: '从化学本质（苯丙烷聚合物）与细胞壁洗涤分析法回答。',
+            ref: '木质素是由苯丙烷衍生物聚合而成的芳香族聚合物，不含糖单元，因此不是碳水化合物也不是 NSP；但它在植物细胞壁中与纤维素、半纤维素紧密交联，在范氏洗涤纤维法中不溶于中性/酸性洗涤剂，故计入 NDF、ADF 和 TDF。'
+          },
+          {
+            id: 'q-an51-3',
+            tag: '原料诊断',
+            q: '某批玉米 DDGS 概略养分算出的 NFE（无氮浸出物）为 42%，但实测总淀粉只有 5%。中间相差的 37% 主要是什么？为什么不能把 NFE 当作高能淀粉给能？',
+            hint: '结合粗纤维（CF）酸碱煮沸溶解半纤维素的漏洞回答。',
+            ref: '概略养分测 CF 时，强酸强碱把大部分半纤维素、果胶和部分木质素溶解掉了，这些不能被家禽消化酶水解的细胞壁成分全被差减法算进了 NFE。DDGS 发酵已耗尽大部分玉米淀粉，NFE 虚高严重，必须按实测淀粉和 NSP 评估 AME。'
+          },
+          {
+            id: 'q-an51-4',
+            tag: '家禽生理',
+            q: '为什么仔猪料里常用乳清粉（富含乳糖）促采食，但肉鸡育雏料里添加高比例乳糖反而容易拉稀？',
+            hint: '从家禽肠道双糖酶谱（缺乏乳糖酶）回答。',
+            ref: '家禽小肠刷状缘几乎不分泌乳糖酶，无法水解乳糖为葡萄糖和半乳糖；未被吸收的乳糖进入后段肠道和盲肠提高渗透压、引发细菌过度发酵产气产酸，导致渗透性稀便和垫料潮湿。'
+          },
+          {
+            id: 'q-an51-5',
+            tag: '加工联调',
+            q: '制粒调质温度与淀粉糊化度之间有什么关系？为什么过度高温（如 > 85–90℃ 长时间调质）反而可能降低饲料有效能值？',
+            hint: '兼顾适当糊化、抗性淀粉（RS）回生、美拉德反应及外源酶失活回答。',
+            ref: '适度调质（75–82℃）使淀粉颗粒吸水糊化，利于淀粉酶结合；但温度过高或水分/时间失控会诱发美拉德反应（赖氨酸与还原糖交联失活）、加速植酸酶/NSP 酶热失活，且冷却后部分直链淀粉重排形成抗性淀粉（RS3），反而拉低有效能与氨基酸利用率。'
+          }
+        ]
+      },
+      'an-5-2': {
+        title: '第5章第2节 碳水化合物消化吸收与淀粉动力学答题卡',
+        short: '5.2 淀粉动力学',
+        book: '动物营养学',
+        literature: [
+          {
+            title: '2026年肉鸡淀粉与蛋白消化动力学 Meta 分析（32篇研究260组数据）',
+            journal: 'Macelline & Liu · Animal Nutrition 25: 327–335 (2026)',
+            url: 'https://www.researchgate.net/publication/401695553_The_relevance_of_starch_and_protein_digestive_dynamics_on_broiler_performance_A_meta-analysis',
+            takeaway: '约 90% 可消化淀粉在空肠末端前吸收；淀粉与蛋白吸收必须同步——近端空肠（PJ）可消化淀粉/蛋白比值约为 4.01 时肉鸡增重预测达到峰值。'
+          },
+          {
+            title: '2026年肉鸡与猪消化功能及淀粉消化动力学对比研究',
+            journal: 'Bassi et al. · British Journal of Nutrition (Oct 2026)',
+            url: 'https://www.cambridge.org/core/journals/british-journal-of-nutrition/article/comparative-digestive-function-and-starch-digestion-kinetics-in-broilers-and-pigs/B7B13BDF1CC93D8AED119530257E9495',
+            takeaway: '尽管肉鸡消化道短、食糜排空快，但其前段肠道相对重量和长度远高于猪，通过肌胃研磨与逆蠕动仍可在小肠末端达到高淀粉消化率。'
+          }
+        ],
+        questions: [
+          {
+            id: 'q-an52-1',
+            tag: '生理机制',
+            q: '为什么淀粉不能直接全部被鸡吸收？请按照消化过程解释。',
+            hint: '从胰淀粉酶、刷状缘酶（麦芽糖酶/异麦芽糖酶）和葡萄糖主动转运（SGLT1）回答。',
+            ref: '淀粉是大分子多糖，无法穿过小肠黏膜；需先经十二指肠/空肠内的胰 α-淀粉酶水解为麦芽糖、麦芽三糖和 α-极限糊精，再由小肠上皮刷状缘的麦芽糖酶、蔗糖酶-异麦芽糖酶彻底裂解为游离葡萄糖，最后主要靠 Na+ 依赖型转运载体 SGLT1 主动吸收进入门静脉。若颗粒过粗、抗性淀粉高或雏鸡胰酶分泌不足，部分淀粉会逃逸至后肠发酵浪费。'
+          },
+          {
+            id: 'q-an52-2',
+            tag: '前沿同步性',
+            q: '结合 2026 年《Animal Nutrition》Meta 分析，为什么“慢消化淀粉（玉米）+ 快消化蛋白（结晶氨基酸/优质豆粕）”往往比“快消化淀粉（小麦）+ 慢消化蛋白”更能改善肉鸡 FCR？',
+            hint: '从肠道上皮细胞供能与氨基酸代谢脱氨损耗的角度回答。',
+            ref: '小肠上皮细胞大量消耗谷氨酰胺和葡萄糖供能。若淀粉在前段瞬间吸收完（快淀粉如小麦），中后段肠壁缺乏葡萄糖供能，会被迫氧化氨基酸当燃料；同时碳架与氨基酸到达肌肉组织不同步会增加氨基酸脱氨排泄。玉米这类偏慢消化淀粉能沿空肠持续供糖，保护氨基酸用于肌肉沉积。'
+          },
+          {
+            id: 'q-an52-3',
+            tag: '育雏生理',
+            q: '1–10 日龄雏鸡为什么对粗粉碎玉米或高比例非玉米谷物的淀粉消化率明显偏低？配方与工艺上怎么配合？',
+            hint: '从胰淀粉酶发育滞后、肌胃发育及破碎料粒度回答。',
+            ref: '出壳后前 7–10 天雏鸡胰腺发育未完全，内源 α-淀粉酶活性仍处于爬坡期。应对：育雏料选用优质高消化玉米、适当控制粉碎粒度（细碎均匀）、优质调质糊化，并保证早期采食和饮水促进肠道与肌胃快速启动。'
+          },
+          {
+            id: 'q-an52-4',
+            tag: '实战计算',
+            q: '某肉鸡料含玉米 55%（玉米总淀粉 62%），若因粉碎过粗或肠道炎症，淀粉回肠消化率从 95% 降到 88%（淀粉按 4.15 kcal/g 计）：全价料每公斤损失多少 kcal AME？若 1 kg 豆油替玉米净增 5,500 kcal、油玉价差 21,200 VND/kg，相当于每吨料暗亏多少 VND？',
+            hint: '先算每公斤饲料玉米淀粉克数 → 乘以 7% 降幅和 4.15 → 折算补油量与成本（可用速算器验算）。',
+            ref: '1) 玉米贡献淀粉 = 0.55 × 0.62 × 1000 = 341 g/kg。\n2) AME 损失 = 341 × 0.07 × 4.15 ≈ 99.1 kcal/kg。\n3) 等效需补豆油 = (99.1 × 1000) / 5500 ≈ 18.0 kg/吨。\n4) 隐性成本 = 18.0 × 21,200 ≈ 381,800 VND/吨。'
+          },
+          {
+            id: 'q-an52-5',
+            tag: '现场诊断',
+            q: '下乡剖检 30 日龄肉鸡，发现回肠末端及粪便中出现大量未消化玉米细粒（过料），除了原料粉碎和淀粉消化率外，最应优先排查哪两类肠道问题？',
+            hint: '联系前面复习过的肠道分段病变（球虫、坏死性肠炎、菌群失调）回答。',
+            ref: '重点排查：① 小肠球虫（如堆型艾美耳球虫/巨型艾美耳球虫损伤十二指肠和空肠绒毛，刷状缘酶骤降）；② 坏死性肠炎（产气荚膜梭菌）或湿热季霉菌毒素/菌群失调引起的肠黏膜脱落与食糜过速排空。'
+          }
+        ]
+      },
+      'an-5-3': {
+        title: '第5章第3节 粗纤维营养、NSP 与外源酶矩阵审计答题卡',
+        short: '5.3 纤维/NSP酶',
+        book: '动物营养学',
+        literature: [
+          {
+            title: '2026年家禽日粮纤维对消化生理、代谢与生产性能影响综述',
+            journal: 'PMC Open Access Review (2026)',
+            url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12963206/',
+            takeaway: '适量不溶性纤维（如稻壳、燕麦壳等结构性纤维）能刺激肌胃发育、降低肌胃 pH、促进盐酸/胃蛋白酶原和 CCK 分泌；可溶性 NSP 则推高肠腔黏度，必须靠碳水化合物酶精准降解。'
+          },
+          {
+            title: '2025年饲喂制度、NSP 酶与谷物粉碎粒度交互作用研究',
+            journal: 'British Poultry Science (2025)',
+            url: 'https://www.tandfonline.com/doi/full/10.1080/00071668.2025.2451245',
+            takeaway: '粗粉碎可显著增大肌胃相对重并降低肌胃 pH，而 NSP 酶能显著降低空肠食糜黏度，且酶对 FCR 的改善幅度受谷物粉碎粒度和采食节律显著调控。'
+          }
+        ],
+        questions: [
+          {
+            id: 'q-an53-1',
+            tag: '课前复习',
+            q: '【纤维下限】在 60–90 日龄的 Lai Ho 黄羽肉鸡中后期料里，为什么不建议把粗纤维压得过低（例如 < 2.5%）？适量不溶性纤维能带来哪两个最直接的好处？',
+            hint: '从肌胃机械研磨/排空节律、肠道健康以及黄羽肉鸡啄羽行为角度回答。',
+            ref: '两个最直接好处：① 物理刺激肌胃收缩发育、降低肌胃 pH、增强逆蠕动，让食糜与消化酶充分混合，提高淀粉和蛋白消化率并减少过料；② 延长采食与饱腹感、维持后肠微生态稳定，显著降低 60–90 日龄黄羽肉鸡（Lai Ho）因无聊或肠道不适引发的啄羽/啄肛风险。'
+          },
+          {
+            id: 'q-an53-2',
+            tag: '课前复习',
+            q: '【靶向匹配】小麦中的主要抗营养 NSP 和豆粕中的主要抗营养 NSP 分别是什么？应该分别配哪两种靶向酶？',
+            hint: '按“原料底物 → 对应抗营养多糖 → 靶向酶名称”一一对应回答。',
+            ref: '① 小麦主要抗营养 NSP 是阿拉伯木聚糖（Arabinoxylan，特别是水溶性部分易致高黏度），需匹配木聚糖酶（Xylanase）；\n② 豆粕主要抗营养 NSP 是 β-甘露聚糖（及果胶/棉籽糖等半乳糖苷），常规靶向搭配 β-甘露聚糖酶（Mannanase）和/或 α-半乳糖苷酶、果胶酶。'
+          },
+          {
+            id: 'q-an53-3',
+            tag: '课前复习',
+            q: '【矩阵审计】在商业配方中，把 NSP 酶按“On-top”使用和按“Matrix（营养赋值）”使用有什么区别？首次引入新酶做降本赋值时，为什么通常建议先按供应商推荐值的 50%–60% 录入？',
+            hint: '从配方成本变化、底物差异、制粒热损失及安全边际四个方面回答。',
+            ref: '区别：On-top 是原配方营养不动、额外加酶花钱买更好 FCR 或稳定性；Matrix 是在配方软件里给酶赋能量/氨基酸值，直接把玉米/豆油/豆粕抠出来换取现金降本。\n首次打 5–6 折原因：① 供应商满额矩阵多在“高小麦/低能”试验条件下测得，纯玉米豆粕料底物少、释放打折；② 越南产线制粒高温高湿会造成酶活损失；③ 留出安全边际，待厂内 NC/PC 饲喂试验和残余酶活验证后再逐步上调。'
+          },
+          {
+            id: 'q-an53-4',
+            tag: '实战计算',
+            q: '小麦替代 10% 玉米，不加酶有效 AME 3,050、加酶等效 3,200（玉米 3,300 kcal/kg），酶成本 15,000 VND/吨料。若豆油补能每 1 kcal/kg 需 3,850 VND/吨，这支木聚糖酶至少要在全价料里真实释放多少 kcal/kg AME 才能打平成本？',
+            hint: '先算酶的盈亏平衡点 = 酶吨料成本 ÷ 每 1 kcal/kg 的补油成本，再对比 10% 小麦下理论释放量。',
+            ref: '盈亏平衡点 = 15,000 ÷ 3,850 ≈ 3.9 kcal/kg AME。10% 小麦加酶理论多释放 (3200 - 3050) × 10% = 15 kcal/kg，远高于 3.9 kcal/kg，具备明显经济安全边际（前提是制粒后酶活保留合格）。'
+          },
+          {
+            id: 'q-an53-5',
+            tag: '文献应用',
+            q: '结合 2025 年《British Poultry Science》研究，为什么有时同一种 NSP 酶在粉料或细粉碎料里降 FCR 明显，但在粗粉碎料里增幅变小？',
+            hint: '从粗粉碎已改善肌胃功能与酶底物接触面积的角度分析。',
+            ref: '细粉碎增加了谷物细胞壁表面积但也削弱了肌胃研磨和食糜滞留，容易推高空肠黏度，此时 NSP 酶的降黏和破壁红利最大；而粗粉碎本身已通过强化肌胃降低了部分抗营养压力，因此酶的边际增效幅度相对收窄。'
+          }
+        ]
+      },
+      'an-6-1': {
+        title: '第6章第1节 脂类性质、额外热效应与品控红线答题卡',
+        short: '6.1 脂类与品控',
+        book: '动物营养学',
+        literature: [
+          {
+            title: '2026年氧化油脂对 1–21 日龄肉鸡抗氧化应答及植物提取物干预研究',
+            journal: 'Sevillano Quintero et al. · Poultry Science 105(4): 106570 (Feb 2026)',
+            url: 'https://www.researchgate.net/publication/400354437_Growth_performance_and_antioxidant_response_of_broiler_chicken_fed_oxidized_lipids_with_or_without_phytogenic_feed_additives',
+            takeaway: '即使 1–21 日龄表观增重短期未崩盘，过氧化油脂已显著激发肝脏过氧化氢酶（CAT）和热休克蛋白 HSP70 应激通路，悄悄透支机体内源抗氧化防御与维生素 E 储备。'
+          },
+          {
+            title: '2024年氧化植物油对肉鸡生产性能与肌肉脂质品质的负面影响及大蒜素缓解',
+            journal: 'Untea et al. · Life · MDPI (Nov 2024)',
+            url: 'https://www.mdpi.com/2075-1729/14/11/1432',
+            takeaway: '日粮氧化油脂会显著恶化胸肌与腿肌脂肪酸谱、降低肌肉抗氧化潜力与货架期，配合天然抗氧化成分可部分修复脂质品质。'
+          }
+        ],
+        questions: [
+          {
+            id: 'q-an61-1',
+            tag: '概念辨析 1',
+            q: '判断正误并说明理由：越南北部夏季高温热应激期，为了减少肉鸡自身的产热负担，应该把配方中的豆油去掉，改用玉米淀粉把能量补平。',
+            hint: '从三大营养素的热增耗（HI）排序与净能效率回答。',
+            ref: '错误。三大营养素中脂肪的热增耗（HI）最低、蛋白质最高、碳水化合物居中。夏季高温采食量下降时，恰恰应该适度以优质油脂替代部分淀粉，既能减少鸡体消化代谢产热、缓解热应激，又能保住净能摄入。'
+          },
+          {
+            id: 'q-an61-2',
+            tag: '概念辨析 2',
+            q: '判断正误并说明理由：只要两批油脂的粗脂肪（EE）化验值都是 99%，喂给 10 日龄 Lai Ho 雏鸡时，棕榈油和豆油能提供的实际有效代谢能（AME）基本一致。',
+            hint: '从 U:S 比例（不饱和/饱和脂肪酸比）、雏鸡胆汁酸分泌不足与胶束化能力回答。',
+            ref: '错误。10 日龄雏鸡胆汁酸分泌与脂肪酶体系尚未发育完善，对高饱和度棕榈油（U:S 低）的胶束化吸收率极差，实测 AME 可比豆油低 15%–25%（差距超 1,000 kcal/kg），绝不能只按 EE 99% 等价给能。'
+          },
+          {
+            id: 'q-an61-3',
+            tag: '概念辨析 3',
+            q: '判断正误并说明理由：油脂发生水解酸败产生过多游离脂肪酸（FFA）时，不仅降低自身消化率，还会在肠道里与钙离子结合形成不溶性钙皂，影响钙的吸收。',
+            hint: '从甘油单酯协助成胶束以及 FFA 与 Ca2+ 螯合机制回答。',
+            ref: '正确。甘油三酯水解过度后缺少甘油单酯协助形成混合微胶束，且大量游离饱和脂肪酸易在肠腔与二价钙离子结合生成难溶钙皂随粪便排出，导致能量和钙利用率双双受损。'
+          },
+          {
+            id: 'q-an61-4',
+            tag: '采购与品控计算',
+            q: 'A 批精炼豆油：28,000 VND/kg，MIU 0.5%，AME 8,800 kcal/kg，PV 2.0 meq/kg；\nB 批廉价混合禽油：23,500 VND/kg，MIU 5.0%，AME 7,600 kcal/kg，PV 15.0 meq/kg。\n① 计算两批油每 1,000 kcal AME 的采购成本（保留 1 位小数）；\n② 账面哪批便宜、每千卡便宜多少？\n③ 面对 PV=15.0，你敢批给 C20 育雏料或 C22 后期料吗？写出 2 条硬核反对理由。',
+            hint: '先算单价 ÷ (AME ÷ 1000)，再结合 2026 年 Poultry Science 氧化应激、Vit E/叶黄素破坏和 FCR 风险作答。',
+            ref: '① A 批 = 28,000 ÷ 8.8 = 3,181.8 VND/1,000 kcal；B 批 = 23,500 ÷ 7.6 = 3,092.1 VND/1,000 kcal。\n② 账面 B 批每千卡仅便宜约 89.7 VND（约 2.8%）。\n③ 坚决不能直接批用！理由：1) PV=15.0 已远超 5 meq/kg 鲜油红线（>10 属高风险），过氧化物及次级醛酮自由基会疯狂消耗料中 Vit E、Vit A 与叶黄素，导致 C22 Lai Ho 着色发白、羽毛干枯；2) 诱发 1–21 日龄雏鸡肠道氧化应激与肝损伤、肌胃糜烂，隐性拉高 FCR，89.7 VND 账面差价远不够赔。'
+          },
+          {
+            id: 'q-an61-5',
+            tag: '现场综合诊断',
+            q: '8 月份海阳重点户 80 日龄 Lai Ho 肉鸡出现：脚胫着色发白、羽毛干枯、料袋底粉料多、FCR 升高 0.08。查记录：CP/蛋氨酸/叶黄素未变，但用了库存 2 个月高油玉米 DDGS（8%）+ 未加抗氧化剂混合油（2.8%，混合机内一次性加入）。请从【油脂氧化、脂溶性营养素、加工工艺】3 个角度拆解原因，并给 3 条整改措施。',
+            hint: '把高温高湿仓储 DDGS 氧化、叶黄素/Vit E 破坏、混合机加油上限（1.5%–2.0%）串成完整闭环。',
+            ref: '原因拆解：\n1) 油脂氧化：8 月湿热季，高亚油酸 DDGS 久存 + 无抗氧化剂混合油双重氧化，自由基和醛酮损伤肠道黏膜、引发隐性氧化应激。\n2) 脂溶性营养素破坏：过氧化物直接氧化降解脂溶性叶黄素和 Vit E，且酸败油脂乳化差、载运能力下降，造成脚胫失色与羽毛干枯。\n3) 加工工艺：混合机内一次加液态油 2.8% 超过 1.5%–2.0% 上限，油脂包膜淀粉阻碍粘结，颗粒含粉率（PDI）飙升，鸡挑食漏料拉高 FCR 0.08。\n整改措施：\n1) 立即停用/检控超期 DDGS 与高 PV 油脂，设定入库 30 天抽检 AV/PV 红线，全价料与高油原料足量补加复合抗氧化剂；\n2) 改混合机加油 ≤ 1.5% + 制粒后喷涂 1.3%（无后喷涂则用膨化大豆固态带油）；\n3) 短期针对问题批次料或饮水补加 Vit E + 复合维生素及益生菌修复肠道。'
+          },
+          {
+            id: 'q-an61-6',
+            tag: '肉鸭实战',
+            q: '在 212 系列肉鸭后期料配方中，为什么出栏前 10–14 天必须严格压低甚至停用鱼油（通常 ≤ 0.5%–1.0%）？',
+            hint: '从 n-3 PUFA 双键数、脂肪氧化稳定性、体脂硬度与鸭肉风味角度回答。',
+            ref: '鱼油富含高不饱和度 n-3 PUFA（EPA/DHA 含 5–6 个双键），直接沉积进家禽体脂后极易氧化产生鱼腥异味，并使胴体脂肪偏软、出油、货架期缩短；出栏前停用可确保屠宰风味与体脂品质。'
+          }
+        ]
+      },
+      'an-6-2': {
+        title: '第6章第2节 脂类消化吸收、U:S 比例与胆汁酸/乳化剂答题卡',
+        short: '6.2 乳化/胆汁酸',
+        book: '动物营养学',
+        literature: [
+          {
+            title: '2025年胆汁酸对肉鸡生产性能、血清生化、肠道形态及脂代谢基因的影响',
+            journal: 'Frontiers in Veterinary Science (Apr 2025)',
+            url: 'https://www.frontiersin.org/journals/veterinary-science/articles/10.3389/fvets.2025.1584544/full',
+            takeaway: '外源胆汁酸（40–80 mg/kg 范围常见）可促进脂肪微胶束形成、显著降低肉鸡腹脂率并下调血清 AST 活性，兼具乳化降本与护肝减脂双重价值。'
+          },
+          {
+            title: '2025年肉鸡 0–21 日龄添加外源乳化剂对生长性能与脂肪消化率的影响',
+            journal: 'Mubeen et al. · Acta Veterinaria Eurasia (2025)',
+            url: 'https://www.researchgate.net/publication/392671981_Effect_of_Emulsifier_Supplementation_on_Production_Performance_of_Broilers_in_Grower_Phase_0-21_days',
+            takeaway: '0–21 日龄阶段肉鸡添加 450 g/t 乳化剂显著提高了干物质、粗蛋白及粗脂肪（EE）消化率，尤其在低能配方中节油潜力明显。'
+          }
+        ],
+        questions: [
+          {
+            id: 'q-an62-1',
+            tag: '禽类独有生理',
+            q: '哺乳动物吸收的长链脂肪酸主要先进入淋巴管，而家禽吸收后的脂类（微粒蛋白 Portomicrons）主要走哪条通路直接入血？这对家禽肝脏有什么直接影响？',
+            hint: '对比“乳糜微粒 → 淋巴管”与“门静脉 → 肝脏”。',
+            ref: '家禽肠壁淋巴系统不发达，长链脂肪酸重合成甘油三酯形成门静脉微粒（Portomicrons），直接经门静脉进入肝脏。这使家禽肝脏既是脂肪合成主战场，也是外源脂肪和氧化油脂冲击的第一道防线，更易发生脂肪肝与肝氧化损伤。'
+          },
+          {
+            id: 'q-an62-2',
+            tag: '配方协同',
+            q: '在需要降本的中后期料中，如何利用 U:S 比例原理把价格便宜的棕榈油/动物油与豆油复配使用？目标 U:S 底线一般设在多少以上？',
+            hint: '从不饱和脂肪酸拉动饱和脂肪酸进微胶束的协同效应回答。',
+            ref: '不饱和脂肪酸极性强、易成胶束，可把饱和脂肪酸一并带入微胶束吸收。实战中需计算“全价料总油脂（含玉米/DDGS/膨化大豆内源油 + 外加油）”的综合 U:S，尽量维持在 ≥ 2.5–3.0；避免在育雏料高比例使用棕榈油。'
+          },
+          {
+            id: 'q-an62-3',
+            tag: '添加剂评估',
+            q: '溶血卵磷脂类乳化剂、合成非离子乳化剂（如聚乙二醇蓖麻油酸酯）与外源胆汁酸，在作用机制和适用配方场景上有什么侧重差异？',
+            hint: '从亲水亲油平衡（HLB 值）、促乳化 vs 促胶束化及护肝信号分子作用回答。',
+            ref: '高 HLB 合成乳化剂和溶血卵磷脂擅长打破大油滴、在油水界面形成细小乳滴并协助跨膜；胆汁酸不仅强力形成混合微胶束、激活胰脂肪酶，还是调节脂代谢与保肝降腹脂的信号分子（可降低血清 AST）。高饱和油或育雏低能配方可评估联用或择优替代部分油脂。'
+          },
+          {
+            id: 'q-an62-4',
+            tag: '成本审计',
+            q: '供应商宣称某乳化剂添加 500 g/t（成本 35,000 VND/吨料）可减掉全价料 50 kcal/kg AME（约减 9 kg 豆油）。你会怎么设计一个小群对比试验来验证这个矩阵值靠不靠谱？',
+            hint: '按 PC（正对照）、NC（降 50 kcal 负对照）、NC + 乳化剂三组设计回答。',
+            ref: '至少设 3 组（每组 6 个重复）：PC 正常能量料；NC 实打实降 50 kcal/kg 料；NC + 500 g/t 乳化剂。只有当 NC 组 FCR 显著差于 PC、且 NC+乳化剂组能追平 PC 的增重与 FCR（单因素 ANOVA P<0.05），才能证实矩阵真实有效。'
+          }
+        ]
+      },
+      'an-7': {
+        title: '第7章 能量代谢与净能（NE）体系进阶答题卡',
+        short: '7 能量与净能',
+        book: '动物营养学',
+        literature: [
+          {
+            title: '肉鸡饲料净能（NE）预测模型（涵盖13种东南亚常见原料）',
+            journal: 'Wu / Tay-Zar Group · Poultry Science / Animal Nutrition',
+            url: 'https://www.researchgate.net/publication/376699904_Prediction_of_net_energy_of_feeds_for_broiler_chickens',
+            takeaway: '实测 23 种含玉米、小麦、稻谷、碎米、木薯、米糠、棕榈粕等日粮得出：NE (MJ/kg DM) = 0.815 AME - 0.026 CP + 0.020 EE - 0.024 NDF，直观量化了高蛋白/高纤维掉净能、高脂肪涨净能的规律。'
+          },
+          {
+            title: '2026年饲料营养与能值测定新框架：基于 ATP 潜能的净能体系（NEATP）',
+            journal: 'Pesti · Animal Production Science 66(5) (Mar 2026)',
+            url: 'https://connectsci.au/an/article/66/5/AN25373/271726/Measurement-of-the-nutrient-and-energy-contents-of',
+            takeaway: '指出传统 AME 忽略不同养分的热增耗差异，未来精准配方将逐步转向按可消化真蛋白、脂肪、淀粉与可发酵碳水化合物分别折算净能/ATP 潜能。'
+          }
+        ],
+        questions: [
+          {
+            id: 'q-an7-1',
+            tag: '公式理解',
+            q: '看最新的肉鸡净能预测方程 NE = 0.815 AME - 0.026 CP + 0.020 EE - 0.024 NDF：同样 AME 都是 3,000 kcal/kg 的两个配方，为什么“高豆粕低油脂”料的实测生长表现往往不如“适度低蛋白 + 补氨基酸 + 高油脂”料？',
+            hint: '直接对照方程中 CP、EE、NDF 三个系数的正负号解释。',
+            ref: '方程中 CP（-0.026）和 NDF（-0.024）是负系数，代表蛋白质和纤维热增耗高、拉低净能；EE（+0.020）是正系数，代表脂肪热增耗低、拉高净能。因此 AME 相同但高豆粕低油的配方，实际可转化为肉的净能（NE）明显更低。'
+          },
+          {
+            id: 'q-an7-2',
+            tag: '能蛋比实战',
+            q: '在越南北部冬季（12–2 月降温）与夏季（6–8 月高温），肉鸡的维持净能（NEm）和采食量分别朝哪个方向变化？配方能量浓度应怎么顺势微调？',
+            hint: '结合体温维持产热和采食量天花板回答。',
+            ref: '冬季低温维持耗能大、鸡群采食量偏高，可适当利用合理能量浓度并防范因采食过多导致能量浪费；夏季高温采食量严重受限、且怕产热多，应适度提高脂肪供能占比（降 HI）并同步提高 SID 氨基酸浓度，防止日采食绝对营养量不够。'
+          },
+          {
+            id: 'q-an7-3',
+            tag: 'AME vs AMEn',
+            q: '原料数据库里常同时出现 AME 和 AMEn（氮校正表观代谢能），它们之间差在哪里？为什么肉鸡生长期用 AMEn 有时会低估高蛋白原料的能量？',
+            hint: '从氮沉积（长肌肉）是否真的产生尿酸排泄耗能回答。',
+            ref: 'AMEn 假设所有沉积的氮都被氧化成尿酸排出，每沉积 1 g 氮扣减约 8.22 kcal（34.4 kJ）。但快速生长的肉鸡把大量氮沉积成了肌肉蛋白，并没有变成尿酸耗能，因此用 AMEn 容易对豆粕等高蛋白原料的能量值产生系统性低估。'
+          }
+        ]
+      },
+      'pp-2': {
+        title: '《家禽生产学》黄羽肉鸡生长发育、羽毛与肉质调控答题卡',
+        short: '生产学·黄羽鸡',
+        book: '家禽生产学',
+        literature: [
+          {
+            title: '2026年遗传与营养协同调控黄羽肉鸡肉质研究进展',
+            journal: '马曼婷、林厦菁、蒋守群等 · 动物营养学报 38(6): 3962–3974 (2026)',
+            url: 'https://www.chinajan.com/EN/10.12418/CJAN2026.315',
+            takeaway: '系统梳理了日粮能量、氨基酸、脂肪酸组成及植物提取物如何与黄羽肉鸡遗传背景协同，精准调控肌内脂肪、肉色与风味品质。'
+          },
+          {
+            title: '2026年快速与慢速生长型肉鸡生长动力学、消化道发育及肉质对比综述',
+            journal: 'Livestock Research 3(1) (Apr 2026)',
+            url: 'https://publishing.emanresearch.org/CurrentIssuePDF/EmanPublisher_28_6539livestock-4110679.pdf',
+            takeaway: '慢速/地方型肉鸡（日增重 ≤ 50 g/d）拥有相对更重更长的肌胃、小肠与盲肠，骨骼矿化与腿病抗性优于白羽快大鸡，且对结构性纤维与中后期育肥节律需求截然不同。'
+          }
+        ],
+        questions: [
+          {
+            id: 'q-pp2-1',
+            tag: '生长发育次序',
+            q: '肉鸡各组织器官的异速生长顺序是什么？为什么育雏前 2 周如果营养或管理掉链子，后期即使猛加高档料也很难完全补偿？',
+            hint: '按“内脏/免疫器官 → 骨骼 → 羽毛/肌肉 → 脂肪”次序回答。',
+            ref: '生长优先次序：消化道与免疫器官最早发育 → 其次骨骼框架 → 再次羽毛与肌肉 → 最后脂肪。前 2 周决定小肠绒毛高度、免疫器官重量和骨架上限；一旦早期发育滞后，“底盘”定型，后期增重潜力与均匀度永久受损。'
+          },
+          {
+            id: 'q-pp2-2',
+            tag: '黄羽鸡特性',
+            q: '90–100 日龄出栏的越南 Lai Ho 黄羽肉鸡，在 60 日龄后的营养策略与 42 日龄白羽肉鸡相比，最核心的 3 个差异点是什么？',
+            hint: '从二次换羽/外观卖相、性成熟活动量、皮下脂肪与着色沉积三个方面回答。',
+            ref: '① 外观卖相权重极高：需盯紧二次换羽期的含硫氨基酸、脂溶性叶黄素着色与抗啄羽（足够不溶性纤维）；② 性成熟后公鸡打斗活动耗能大、FCR 上升快，后期能量蛋白比需平滑过渡；③ 追求紧实肉质和适度皮下黄脂沉积，不能一味照搬白羽鸡的高蛋白低周期思路。'
+          },
+          {
+            id: 'q-pp2-3',
+            tag: '羽毛问题排查',
+            q: '现场遇到 44 日龄或 84 日龄 Lai Ho 肉鸡出现尾羽/背羽脱落，按营养、环境管理、健康毒素三个维度，你的排查清单是什么？',
+            hint: '区分掉毛（毛囊营养/毒素）和啄毛（密度/光照/纤维/食盐）。',
+            ref: '① 营养维度：SID 蛋氨酸+胱氨酸、精氨酸、锌/生物素/Vit E 是否不足，油脂是否氧化；② 环境管理：饲养密度过高、光照过强、氨气重、料位水位不足或粗纤维过低诱发啄羽；③ 健康毒素：T-2 毒素（直接损伤羽囊）、球虫/肠道吸收不良导致营养掉链子。'
+          },
+          {
+            id: 'q-pp2-4',
+            tag: '文献应用',
+            q: '结合 2026 年慢速型肉鸡综述（慢速鸡肌胃和盲肠相对更发达），为什么在 Lai Ho 后期料里适度保留米糠、稻壳等温和结构性纤维往往比纯精制高淀粉料更稳？',
+            hint: '匹配慢速鸡的消化道解剖特征与采食行为。',
+            ref: '慢速地方鸡天生消化道相对更长、肌胃和盲肠更发达，具备更强的物理研磨与后肠发酵适应性；适量结构性纤维既顺应其生理特性维持肠蠕动和粪便成形，又能减缓过快采食、减少啄羽，综合表现反而更稳。'
+          }
+        ]
+      }
+    };
 
     function createDefaultData() {
       const today = getLocalDateStr();
@@ -981,24 +1181,22 @@
         checkins: {},
         books: [
           {
-            id: 'an',
-            name: '《动物营养学》',
+            id: 'an', name: '《动物营养学》',
             chapters: [
               { id: 'an-1', title: '第1-3章 动植物体组成与消化吸收总论', status: 'done' },
-              { id: 'an-4', title: '第4章 蛋白质的营养与氨基酸周转', status: 'done' },
-              { id: 'an-5-1', title: '第5章第1节 碳水化合物分类体系与生理作用', status: 'done' },
-              { id: 'an-5-2', title: '第5章第2节 家禽对碳水化合物的消化吸收与代谢', status: 'done' },
-              { id: 'an-5-3', title: '第5章第3节 粗纤维营养作用与NSP调控', status: 'done' },
-              { id: 'an-6-1', title: '第6章第1节 脂类性质及其营养生理作用', status: 'doing' },
-              { id: 'an-6-2', title: '第6章第2节 家禽脂类消化吸收、U:S与乳化剂', status: 'todo' },
-              { id: 'an-7', title: '第7章 能量代谢与净能/代谢能体系', status: 'todo' },
+              { id: 'an-4', title: '第4章 蛋白质的营养与低蛋白/SID氨基酸', status: 'done' },
+              { id: 'an-5-1', title: '第5章第1节 碳水化合物分类体系与NFE', status: 'done' },
+              { id: 'an-5-2', title: '第5章第2节 家禽碳水化合物消化吸收与淀粉动力学', status: 'done' },
+              { id: 'an-5-3', title: '第5章第3节 粗纤维营养作用与NSP酶矩阵审计', status: 'done' },
+              { id: 'an-6-1', title: '第6章第1节 脂类性质、额外热效应与品控红线', status: 'doing' },
+              { id: 'an-6-2', title: '第6章第2节 家禽脂类消化吸收、U:S与胆汁酸/乳化剂', status: 'todo' },
+              { id: 'an-7', title: '第7章 能量代谢与净能（NE）体系', status: 'todo' },
               { id: 'an-8', title: '第8章 矿物质营养（钙磷平衡/电解质DEB）', status: 'todo' },
               { id: 'an-9', title: '第9章 维生素营养与应激调控', status: 'todo' }
             ]
           },
           {
-            id: 'fs',
-            name: '《饲料学》',
+            id: 'fs', name: '《饲料学》',
             chapters: [
               { id: 'fs-1', title: '能量饲料（玉米、小麦、油脂、米糠）', status: 'todo' },
               { id: 'fs-2', title: '蛋白质饲料（46%豆粕、菜粕、DDGS、肉骨粉、羽毛粉）', status: 'todo' },
@@ -1008,8 +1206,7 @@
             ]
           },
           {
-            id: 'pn',
-            name: '《家禽营养》',
+            id: 'pn', name: '《家禽营养》',
             chapters: [
               { id: 'pn-1', title: '黄羽肉鸡（Lai Ho/Mía等）分阶段营养需要', status: 'todo' },
               { id: 'pn-2', title: '肉鸭营养需要与鱼油/能量调控', status: 'todo' },
@@ -1018,8 +1215,7 @@
             ]
           },
           {
-            id: 'fa',
-            name: '《饲料分析及饲料质量检测技术》',
+            id: 'fa', name: '《饲料分析及饲料质量检测技术》',
             chapters: [
               { id: 'fa-1', title: '采样与概略养分（水分、CP、EE、CF、Ash）', status: 'todo' },
               { id: 'fa-2', title: 'NDF/ADF、淀粉糊化度与蛋白溶解度', status: 'todo' },
@@ -1028,8 +1224,7 @@
             ]
           },
           {
-            id: 'pp',
-            name: '《家禽生产学》',
+            id: 'pp', name: '《家禽生产学》',
             chapters: [
               { id: 'pp-1', title: '家禽解剖、肠道分段与常见肠道病变识别', status: 'done' },
               { id: 'pp-2', title: '肉鸡发育次序与90-100天黄羽肉鸡四阶段特征', status: 'done' },
@@ -1038,8 +1233,7 @@
             ]
           },
           {
-            id: 'ex',
-            name: '专题拓展',
+            id: 'ex', name: '专题拓展',
             chapters: [
               { id: 'ex-1', title: 'SID氨基酸消化率与原料矩阵校正', status: 'todo' },
               { id: 'ex-2', title: 'NSP分馏与外源酶矩阵值审计', status: 'done' },
@@ -1051,51 +1245,33 @@
         ],
         weaknesses: [
           {
-            id: 'w-init-1',
-            book: '动物营养学',
+            id: 'w-init-1', book: '动物营养学',
             title: '把 NFE（无氮浸出物）直接等同于淀粉',
             detail: 'NFE 是差减法算出的混合项，除淀粉和糖外，还包含概略养分法中被酸碱溶掉的大部分半纤维素和果胶。评估玉米 DDGS 时尤其要看实测总淀粉。',
-            tags: ['NFE', 'DDGS', '概略养分'],
-            reviews: 0,
-            lastReviewed: '',
-            mastered: false,
-            createdAt: today
+            tags: ['NFE', 'DDGS', '概略养分'], reviews: 0, lastReviewed: '', mastered: false, createdAt: today
           },
           {
-            id: 'w-init-2',
-            book: '动物营养学',
+            id: 'w-init-2', book: '动物营养学',
             title: '误把木质素归入碳水化合物或总 NSP',
             detail: '木质素是苯丙烷聚合物，既不是碳水化合物也不属于 NSP（非淀粉多糖）；但在 NDF、ADF 和总日粮纤维（TDF）统计中被归入纤维指标。',
-            tags: ['木质素', 'NDF', 'NSP'],
-            reviews: 0,
-            lastReviewed: '',
-            mastered: false,
-            createdAt: today
+            tags: ['木质素', 'NDF', 'NSP'], reviews: 0, lastReviewed: '', mastered: false, createdAt: today
           },
           {
-            id: 'w-init-3',
-            book: '专题拓展',
+            id: 'w-init-3', book: '专题拓展',
             title: '照搬酶制剂供应商的满额能量矩阵值（Matrix）',
             detail: '需结合配方底物比例（小麦/DDGS vs 纯玉米豆粕）和制粒调质后的残余酶活。首次引入新酶做降本赋值，建议先按推荐值 50%–60% 录入并做 NC/PC 对照试验。',
-            tags: ['NSP酶', '矩阵值', '制粒'],
-            reviews: 0,
-            lastReviewed: '',
-            mastered: false,
-            createdAt: today
+            tags: ['NSP酶', '矩阵值', '制粒'], reviews: 0, lastReviewed: '', mastered: false, createdAt: today
           },
           {
-            id: 'w-init-4',
-            book: '动物营养学',
+            id: 'w-init-4', book: '动物营养学',
             title: '夏季热应激误以为少加油多加淀粉更凉快',
             detail: '三大营养素中脂肪的热增耗（HI）最低、蛋白质最高、碳水化合物居中。高温期适度用优质油脂替代部分淀粉可减少体产热并提高净能摄入。',
-            tags: ['脂类', '热增耗', '热应激'],
-            reviews: 0,
-            lastReviewed: '',
-            mastered: false,
-            createdAt: today
+            tags: ['脂类', '热增耗', '热应激'], reviews: 0, lastReviewed: '', mastered: false, createdAt: today
           }
         ],
-        snapshots: []
+        snapshots: [],
+        quizAnswers: {},
+        customQuizzes: {}
       };
     }
 
@@ -1104,12 +1280,12 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return createDefaultData();
         const parsed = JSON.parse(raw);
-        if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.books)) {
-          return createDefaultData();
-        }
+        if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.books)) return createDefaultData();
         parsed.checkins = parsed.checkins || {};
         parsed.weaknesses = Array.isArray(parsed.weaknesses) ? parsed.weaknesses : [];
         parsed.snapshots = Array.isArray(parsed.snapshots) ? parsed.snapshots : [];
+        parsed.quizAnswers = parsed.quizAnswers && typeof parsed.quizAnswers === 'object' ? parsed.quizAnswers : {};
+        parsed.customQuizzes = parsed.customQuizzes && typeof parsed.customQuizzes === 'object' ? parsed.customQuizzes : {};
         return parsed;
       } catch (e) {
         return createDefaultData();
@@ -1117,20 +1293,19 @@
     }
 
     let state = loadData();
-    let activeTab = 'dashboard';
     let selectedDate = getLocalDateStr();
     let viewYear = new Date().getFullYear();
     let viewMonth = new Date().getMonth();
+    let curriculumSub = 'quiz';
+    let currentQuizChapter = 'an-6-1';
+    let showAllRefs = false;
     let curriculumFilter = 'all';
     let weakFilter = 'all';
-    let openBooks = new Set(['an', 'ex']);
+    let openBooks = new Set(['an', 'pp', 'ex']);
 
     function saveData() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        showToast('本地存储空间不足，请先导出 JSON 备份');
-      }
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+      catch (e) { showToast('本地存储空间不足，请先导出 JSON 备份'); }
     }
 
     let toastTimer = null;
@@ -1139,34 +1314,101 @@
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
     }
 
-    // Navigation
+    function copyText(text, okMsg) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(() => fallbackCopy(text, okMsg));
+      } else {
+        fallbackCopy(text, okMsg);
+      }
+    }
+    function fallbackCopy(text, okMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast(okMsg); }
+      catch (e) { showToast('复制受限，请手动选择复制'); }
+      document.body.removeChild(ta);
+    }
+
+    /* Navigation */
     function switchTab(tab) {
-      activeTab = tab;
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-      document.getElementById(`tab-${tab}`).classList.add('active');
+      document.getElementById('tab-' + tab).classList.add('active');
       document.querySelectorAll('#desktopNav .nav-btn, #mobileNav .nav-btn').forEach(b => {
         b.classList.toggle('active', b.dataset.tab === tab);
       });
       if (tab === 'review') renderReview();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-
     document.querySelectorAll('#desktopNav .nav-btn, #mobileNav .nav-btn').forEach(btn => {
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
 
-    // Stats & Dashboard
+    function switchCurrSub(sub) {
+      curriculumSub = sub;
+      document.querySelectorAll('#currSubSwitch .seg-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.sub === sub);
+      });
+      document.getElementById('sub-quiz').style.display = sub === 'quiz' ? 'block' : 'none';
+      document.getElementById('sub-books').style.display = sub === 'books' ? 'block' : 'none';
+    }
+    document.querySelectorAll('#currSubSwitch .seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchCurrSub(btn.dataset.sub));
+    });
+
+    document.getElementById('goTodayQuizBtn').addEventListener('click', () => {
+      currentQuizChapter = 'an-6-1';
+      switchTab('curriculum');
+      switchCurrSub('quiz');
+      renderQuizModule();
+    });
+
+    /* Quiz helpers */
+    function getQuestionsForChapter(chapId) {
+      const base = BUILTIN_QUIZZES[chapId]?.questions || [];
+      const custom = state.customQuizzes[chapId] || [];
+      return [...base, ...custom];
+    }
+
+    function getAllQuizChapterIds() {
+      const ids = new Set(Object.keys(BUILTIN_QUIZZES));
+      Object.keys(state.customQuizzes || {}).forEach(k => ids.add(k));
+      return Array.from(ids);
+    }
+
+    function getQuizStats() {
+      let total = 0, answered = 0;
+      getAllQuizChapterIds().forEach(cid => {
+        getQuestionsForChapter(cid).forEach(q => {
+          total++;
+          if ((state.quizAnswers[q.id] || '').trim()) answered++;
+        });
+      });
+      return { total, answered };
+    }
+
+    function getChapterTitleById(chapId) {
+      if (BUILTIN_QUIZZES[chapId]) return BUILTIN_QUIZZES[chapId].title;
+      for (const b of state.books) {
+        const ch = b.chapters.find(c => c.id === chapId);
+        if (ch) return `${b.name} ${ch.title} 答题卡`;
+      }
+      return chapId + ' 答题卡';
+    }
+
+    /* Dashboard */
     function computeStreak() {
       const today = new Date();
       today.setHours(12, 0, 0, 0);
       let streak = 0;
       const cursor = new Date(today);
-      if (!state.checkins[getLocalDateStr(cursor)]?.done) {
-        cursor.setDate(cursor.getDate() - 1);
-      }
+      if (!state.checkins[getLocalDateStr(cursor)]?.done) cursor.setDate(cursor.getDate() - 1);
       while (state.checkins[getLocalDateStr(cursor)]?.done) {
         streak++;
         cursor.setDate(cursor.getDate() - 1);
@@ -1182,14 +1424,13 @@
 
       let totalCh = 0, doneCh = 0;
       const doingList = [];
-      state.books.forEach(b => {
-        b.chapters.forEach(ch => {
-          totalCh++;
-          if (ch.status === 'done') doneCh++;
-          if (ch.status === 'doing') doingList.push(`${b.name.replace(/[《》]/g, '')}·${ch.title}`);
-        });
-      });
+      state.books.forEach(b => b.chapters.forEach(ch => {
+        totalCh++;
+        if (ch.status === 'done') doneCh++;
+        if (ch.status === 'doing') doingList.push(b.name.replace(/[《》]/g, '') + '·' + ch.title);
+      }));
 
+      const qs = getQuizStats();
       const openWeak = state.weaknesses.filter(w => !w.mastered).length;
       const pct = Math.min(100, Math.round((doneDays / 180) * 100));
 
@@ -1198,13 +1439,13 @@
       document.getElementById('statStreak').textContent = `${streak} 天`;
       document.getElementById('statMinutes').textContent = `累计 ${fmtNum(totalMins)} 分钟`;
       document.getElementById('statChapters').textContent = `${doneCh} / ${totalCh}`;
-      document.getElementById('statDoing').textContent = doingList.length ? `进行中：${doingList.length} 节` : '暂无进行中章节';
+      document.getElementById('statQuizDone').textContent = `已答题：${qs.answered} / ${qs.total} 题`;
       document.getElementById('statWeak').textContent = openWeak;
       document.getElementById('progressPct').textContent = `${pct}%`;
       document.getElementById('progressBar').style.width = `${pct}%`;
       document.getElementById('currentFocusText').textContent = doingList.length
-        ? `当前主线：${doingList.slice(0, 2).join(' ｜ ')}`
-        : '当前主线：可在「教材目录」将下一节设为进行中';
+        ? '当前主线：' + doingList.slice(0, 2).join(' ｜ ')
+        : '当前主线：可在「目录与题库」将下一节设为进行中';
     }
 
     function renderCalendar() {
@@ -1212,14 +1453,11 @@
       const grid = document.getElementById('calGrid');
       const weekdays = ['日', '一', '二', '三', '四', '五', '六'];
       let html = weekdays.map(w => `<div class="cal-weekday">${w}</div>`).join('');
-
       const firstDay = new Date(viewYear, viewMonth, 1).getDay();
       const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
       const todayStr = getLocalDateStr();
 
-      for (let i = 0; i < firstDay; i++) {
-        html += `<div class="cal-day empty"></div>`;
-      }
+      for (let i = 0; i < firstDay; i++) html += '<div class="cal-day empty"></div>';
       for (let d = 1; d <= daysInMonth; d++) {
         const ds = `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
         const rec = state.checkins[ds];
@@ -1231,7 +1469,6 @@
         html += `<div class="${cls.join(' ')}" data-date="${ds}">${d}${hasNote ? '<span class="cal-dot"></span>' : ''}</div>`;
       }
       grid.innerHTML = html;
-
       grid.querySelectorAll('.cal-day[data-date]').forEach(el => {
         el.addEventListener('click', () => {
           selectedDate = el.dataset.date;
@@ -1254,25 +1491,17 @@
     }
 
     document.getElementById('prevMonthBtn').addEventListener('click', () => {
-      viewMonth--;
-      if (viewMonth < 0) { viewMonth = 11; viewYear--; }
-      renderCalendar();
+      viewMonth--; if (viewMonth < 0) { viewMonth = 11; viewYear--; } renderCalendar();
     });
     document.getElementById('nextMonthBtn').addEventListener('click', () => {
-      viewMonth++;
-      if (viewMonth > 11) { viewMonth = 0; viewYear++; }
-      renderCalendar();
+      viewMonth++; if (viewMonth > 11) { viewMonth = 0; viewYear++; } renderCalendar();
     });
-
     document.getElementById('saveDayBtn').addEventListener('click', () => {
       const minutes = Math.max(0, Number(document.getElementById('dayMinutes').value) || 0);
       const topic = document.getElementById('dayTopic').value.trim();
       const note = document.getElementById('dayNote').value.trim();
       state.checkins[selectedDate] = { done: true, minutes, topic, note };
-      saveData();
-      renderStats();
-      renderCalendar();
-      renderDayEditor();
+      saveData(); renderStats(); renderCalendar(); renderDayEditorsaveData(); renderStats(); renderCalendar(); renderDayEditor();
       showToast(`${selectedDate} 已保存并打卡`);
     });
 
@@ -1286,10 +1515,7 @@
         topic: document.getElementById('dayTopic').value.trim(),
         note: document.getElementById('dayNote').value.trim()
       };
-      saveData();
-      renderStats();
-      renderCalendar();
-      renderDayEditor();
+      saveData(); renderStats(); renderCalendar(); renderDayEditor();
       showToast(nextDone ? '已标记为打卡' : '已取消当天打卡');
     });
 
@@ -1300,19 +1526,240 @@
         ...cur,
         done: true,
         minutes: cur.minutes || 85,
-        topic: cur.topic || '《动物营养学》6.1 脂类性质及其营养生理作用'
+        topic: cur.topic || '《动物营养学》6.1 脂类性质、额外热效应与品控红线'
       };
       selectedDate = todayStr;
       viewYear = new Date().getFullYear();
       viewMonth = new Date().getMonth();
-      saveData();
-      renderStats();
-      renderCalendar();
-      renderDayEditor();
+      saveData(); renderStats(); renderCalendar(); renderDayEditor();
       showToast('今日打卡成功，继续保持！');
     });
 
-    // Curriculum
+    /* Interactive Chapter Quiz & Latest Literature */
+    function renderQuizModule() {
+      const sel = document.getElementById('quizChapterSelect');
+      const chipsEl = document.getElementById('quizQuickChips');
+      const litEl = document.getElementById('quizLitContainer');
+      const sheetEl = document.getElementById('quizSheetContainer');
+
+      const allIds = getAllQuizChapterIds();
+      if (!allIds.includes(currentQuizChapter)) {
+        allIds.unshift(currentQuizChapter);
+      }
+
+      sel.innerHTML = allIds.map(cid => {
+        const qs = getQuestionsForChapter(cid);
+        const doneCnt = qs.filter(q => (state.quizAnswers[q.id] || '').trim()).length;
+        const label = `${getChapterTitleById(cid)}（已答 ${doneCnt}/${qs.length}）`;
+        return `<option value="${escapeHtml(cid)}" ${cid === currentQuizChapter ? 'selected' : ''}>${escapeHtml(label)}</option>`;
+      }).join('');
+
+      chipsEl.innerHTML = Object.keys(BUILTIN_QUIZZES).map(cid => {
+        const item = BUILTIN_QUIZZES[cid];
+        return `<button class="chip ${cid === currentQuizChapter ? 'active' : ''}" data-qchip="${escapeHtml(cid)}">${escapeHtml(item.short)}</button>`;
+      }).join('');
+
+      chipsEl.querySelectorAll('[data-qchip]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentQuizChapter = btn.dataset.qchip;
+          showAllRefs = false;
+          renderQuizModule();
+        });
+      });
+
+      const meta = BUILTIN_QUIZZES[currentQuizChapter];
+      const lits = meta?.literature || [];
+      if (lits.length) {
+        litEl.innerHTML = `
+          <div class="lit-card">
+            <div class="card-title" style="margin-bottom:10px;">
+              <span>本章精选最新文献（2024–2026）</span>
+              <span class="badge badge-blue">${lits.length} 篇原文直达</span>
+            </div>
+            <ul class="lit-list">
+              ${lits.map(lit => `
+                <li class="lit-item">
+                  <a class="lit-link" href="${escapeHtml(lit.url)}" target="_blank" rel="noopener noreferrer">
+                    ${escapeHtml(lit.title)} <span>↗</span>
+                  </a>
+                  <div class="lit-meta">${escapeHtml(lit.journal)}</div>
+                  <div class="lit-takeaway">配方提炼：${escapeHtml(lit.takeaway)}</div>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+        `;
+      } else {
+        litEl.innerHTML = '';
+      }
+
+      const qs = getQuestionsForChapter(currentQuizChapter);
+      const answeredCnt = qs.filter(q => (state.quizAnswers[q.id] || '').trim()).length;
+
+      sheetEl.innerHTML = `
+        <div class="quiz-sheet">
+          <div class="quiz-sheet-head">
+            <div>
+              <div class="quiz-sheet-title">${escapeHtml(getChapterTitleById(currentQuizChapter))}</div>
+              <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">输入框随写随自动保存；建议先独立作答，再展开参考要点核对。</div>
+            </div>
+            <span class="badge badge-blue">已答 ${answeredCnt} / ${qs.length} 题</span>
+          </div>
+          ${qs.length ? qs.map((q, idx) => {
+            const ans = state.quizAnswers[q.id] || '';
+            const isCustom = String(q.id).startsWith('cq-');
+            return `
+              <div class="q-block">
+                <div style="display:flex;align-items:center;gap:6px;margin-bottom:5px;flex-wrap:wrap;">
+                  <span class="badge badge-doing">${escapeHtml(q.tag || '练习题')}</span>
+                  ${ans.trim() ? '<span class="badge badge-done">已作答</span>' : '<span class="badge badge-todo">待作答</span>'}
+                </div>
+                <div class="q-title">${idx + 1}. ${escapeHtml(q.q)}</div>
+                ${q.hint ? `<div class="q-hint">${escapeHtml(q.hint)}</div>` : ''}
+                <textarea class="q-input ${ans.trim() ? 'filled' : ''}" data-qid="${escapeHtml(q.id)}" placeholder="填写你的答案……">${escapeHtml(ans)}</textarea>
+                <div class="q-tools">
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <button class="btn btn-outline btn-sm" data-toggle-ref="${escapeHtml(q.id)}">${showAllRefs ? '收起参考要点' : '查看参考要点'}</button>
+                    <button class="btn btn-soft btn-sm" data-add-weak="${escapeHtml(q.id)}">+ 记入薄弱点本</button>
+                  </div>
+                  ${isCustom ? `<button class="btn btn-danger btn-sm" data-del-cq="${escapeHtml(q.id)}">删除自建题</button>` : ''}
+                </div>
+                <div class="q-ref ${showAllRefs ? 'open' : ''}" id="ref-${escapeHtml(q.id)}">
+                  <strong>参考要点：</strong>\n${escapeHtml(q.ref || '暂无预设解析，可把答案发给 Gemini 批改后补充进薄弱点本。')}
+                </div>
+              </div>
+            `;
+          }).join('') : '<div style="padding:18px 0;text-align:center;color:var(--text-muted);">该章节暂无题目，点击下方按钮可随时添加新题。</div>'}
+          <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" id="openCustomQBtn">+ 给本章新增自定义题目</button>
+            <button class="btn btn-primary btn-sm" id="copyQuizBtnBottom">复制本章答案发 Gemini 批改</button>
+          </div>
+        </div>
+      `;
+
+      sheetEl.querySelectorAll('.q-input').forEach(ta => {
+        ta.addEventListener('input', () => {
+          const qid = ta.dataset.qid;
+          state.quizAnswers[qid] = ta.value;
+          ta.classList.toggle('filled', !!ta.value.trim());
+          saveData();
+          renderStats();
+        });
+      });
+
+      sheetEl.querySelectorAll('[data-toggle-ref]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const refEl = document.getElementById('ref-' + btn.dataset.toggleRef);
+          if (!refEl) return;
+          const willOpen = !refEl.classList.contains('open');
+          refEl.classList.toggle('open', willOpen);
+          btn.textContent = willOpen ? '收起参考要点' : '查看参考要点';
+        });
+      });
+
+      sheetEl.querySelectorAll('[data-add-weak]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qObj = qs.find(x => x.id === btn.dataset.addWeak);
+          if (!qObj) return;
+          const bookName = BUILTIN_QUIZZES[currentQuizChapter]?.book || '动物营养学';
+          const shortTitle = qObj.q.split('\n')[0].slice(0, 48);
+          const myAns = (state.quizAnswers[qObj.id] || '').trim();
+          const detailText = `${qObj.ref || '待批改整理'}${myAns ? '\n\n【我的作答】\n' + myAns : ''}`;
+          state.weaknesses.unshift({
+            id: 'w-' + Date.now(),
+            book: bookName,
+            title: shortTitle,
+            detail: detailText,
+            tags: [qObj.tag || '答题卡', BUILTIN_QUIZZES[currentQuizChapter]?.short || currentQuizChapter],
+            reviews: 0,
+            lastReviewed: '',
+            mastered: false,
+            createdAt: getLocalDateStr()
+          });
+          saveData(); renderWeaknesses(); renderStats();
+          showToast('已收录到薄弱点本');
+        });
+      });
+
+      sheetEl.querySelectorAll('[data-del-cq]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (!confirm('确定删除这道自定义题目吗？')) return;
+          const list = state.customQuizzes[currentQuizChapter] || [];
+          state.customQuizzes[currentQuizChapter] = list.filter(x => x.id !== btn.dataset.delCq);
+          delete state.quizAnswers[btn.dataset.delCq];
+          saveData(); renderQuizModule(); renderCurriculum(); renderStats();
+          showToast('已删除自定义题目');
+        });
+      });
+
+      const openCqBtn = document.getElementById('openCustomQBtn');
+      if (openCqBtn) {
+        openCqBtn.addEventListener('click', () => {
+          document.getElementById('addCustomQCard').style.display = 'block';
+          document.getElementById('cqQuestion').focus();
+        });
+      }
+      const copyBottomBtn = document.getElementById('copyQuizBtnBottom');
+      if (copyBottomBtn) {
+        copyBottomBtn.addEventListener('click', copyCurrentQuizAnswers);
+      }
+    }
+
+    function copyCurrentQuizAnswers() {
+      const qs = getQuestionsForChapter(currentQuizChapter);
+      const lines = [
+        `【请批改我的章节答题卡】`,
+        `章节：${getChapterTitleById(currentQuizChapter)}`,
+        `日期：${getLocalDateStr()}`,
+        ''
+      ];
+      qs.forEach((q, idx) => {
+        const ans = (state.quizAnswers[q.id] || '').trim();
+        lines.push(`${idx + 1}. [${q.tag || '练习'}] ${q.q}`);
+        lines.push(`我的答案：${ans || '（暂未作答）'}`);
+        lines.push('');
+      });
+      copyText(lines.join('\n'), '本章答题卡已复制，直接粘贴发给 Gemini 即可批改');
+    }
+
+    document.getElementById('quizChapterSelect').addEventListener('change', (e) => {
+      currentQuizChapter = e.target.value;
+      showAllRefs = false;
+      renderQuizModule();
+    });
+
+    document.getElementById('toggleAllRefBtn').addEventListener('click', () => {
+      showAllRefs = !showAllRefs;
+      renderQuizModule();
+    });
+
+    document.getElementById('copyQuizBtn').addEventListener('click', copyCurrentQuizAnswers);
+
+    document.getElementById('cancelCustomQBtn').addEventListener('click', () => {
+      document.getElementById('addCustomQCard').style.display = 'none';
+    });
+
+    document.getElementById('saveCustomQBtn').addEventListener('click', () => {
+      const tag = document.getElementById('cqTag').value.trim() || '自定义题';
+      const hint = document.getElementById('cqHint').value.trim();
+      const q = document.getElementById('cqQuestion').value.trim();
+      const ref = document.getElementById('cqRef').value.trim();
+      if (!q) return showToast('请填写题目内容');
+      if (!state.customQuizzes[currentQuizChapter]) state.customQuizzes[currentQuizChapter] = [];
+      state.customQuizzes[currentQuizChapter].push({
+        id: 'cq-' + Date.now(),
+        tag, q, hint, ref
+      });
+      document.getElementById('cqTag').value = '';
+      document.getElementById('cqHint').value = '';
+      document.getElementById('cqQuestion').value = '';
+      document.getElementById('cqRef').value = '';
+      document.getElementById('addCustomQCard').style.display = 'none';
+      saveData(); renderQuizModule(); renderCurriculum(); renderStats();
+      showToast('已添加到本章答题卡');
+    });
+
+    /* Curriculum Books */
     const statusMap = {
       todo: { label: '未开始', cls: 'badge-todo', next: 'doing' },
       doing: { label: '进行中', cls: 'badge-doing', next: 'done' },
@@ -1345,12 +1792,20 @@
               <div class="chapter-list">
                 ${filtered.map(ch => {
                   const sm = statusMap[ch.status] || statusMap.todo;
+                  const qCnt = getQuestionsForChapter(ch.id).length;
+                  const litCnt = BUILTIN_QUIZZES[ch.id]?.literature?.length || 0;
+                  const quizBtnLabel = qCnt > 0
+                    ? `做题(${qCnt})${litCnt ? ' & 文献' : ''}`
+                    : '+ 建题卡';
                   return `
                     <div class="chapter-row">
-                      <div style="flex:1;min-width:0;">
+                      <div style="flex:1;min-width:160px;">
                         <div class="chapter-name">${escapeHtml(ch.title)}</div>
                       </div>
-                      <button class="status-btn ${sm.cls}" data-book="${escapeHtml(book.id)}" data-chap="${escapeHtml(ch.id)}">${sm.label}</button>
+                      <div class="chapter-actions">
+                        <button class="btn ${qCnt > 0 ? 'btn-blue' : 'btn-outline'} btn-sm" data-open-quiz="${escapeHtml(ch.id)}">${quizBtnLabel}</button>
+                        <button class="status-btn ${sm.cls}" data-book="${escapeHtml(book.id)}" data-chap="${escapeHtml(ch.id)}">${sm.label}</button>
+                      </div>
                     </div>
                   `;
                 }).join('')}
@@ -1359,7 +1814,7 @@
           </div>
         `;
       });
-      container.innerHTML = html || `<div class="card" style="text-align:center;color:var(--text-muted);">当前筛选下暂无章节</div>`;
+      container.innerHTML = html || '<div class="card" style="text-align:center;color:var(--text-muted);">当前筛选下暂无章节</div>';
 
       container.querySelectorAll('[data-toggle-book]').forEach(el => {
         el.addEventListener('click', () => {
@@ -1370,6 +1825,17 @@
         });
       });
 
+      container.querySelectorAll('[data-open-quiz]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          currentQuizChapter = btn.dataset.openQuiz;
+          showAllRefs = false;
+          switchCurrSub('quiz');
+          renderQuizModule();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
       container.querySelectorAll('.status-btn').forEach(btn => {
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
@@ -1377,10 +1843,8 @@
           const ch = book?.chapters.find(c => c.id === btn.dataset.chap);
           if (!ch) return;
           ch.status = (statusMap[ch.status] || statusMap.todo).next;
-          saveData();
-          renderCurriculum();
-          renderStats();
-          showToast(`已更新为：${statusMap[ch.status].label}`);
+          saveData(); renderCurriculum(); renderStats();
+          showToast('已更新为：' + statusMap[ch.status].label);
         });
       });
     }
@@ -1395,6 +1859,7 @@
     });
 
     document.getElementById('openAddChapterBtn').addEventListener('click', () => {
+      switchCurrSub('books');
       populateBookSelect();
       document.getElementById('addChapterCard').style.display = 'block';
     });
@@ -1408,17 +1873,15 @@
       if (!title) return showToast('请填写章节标题');
       const book = state.books.find(b => b.id === bid);
       if (!book) return;
-      book.chapters.push({ id: `c-${Date.now()}`, title, status });
+      book.chapters.push({ id: 'c-' + Date.now(), title, status });
       openBooks.add(bid);
       document.getElementById('newChapTitle').value = '';
       document.getElementById('addChapterCard').style.display = 'none';
-      saveData();
-      renderCurriculum();
-      renderStats();
+      saveData(); renderCurriculum(); renderStats();
       showToast('章节已添加');
     });
 
-    // Weakness Log
+    /* Weakness Log */
     function renderWeaknesses() {
       const kw = document.getElementById('weakSearch').value.trim().toLowerCase();
       const list = state.weaknesses.filter(w => {
@@ -1431,7 +1894,7 @@
 
       const el = document.getElementById('weakList');
       if (!list.length) {
-        el.innerHTML = `<div class="card" style="text-align:center;color:var(--text-muted);">暂无匹配的薄弱点记录</div>`;
+        el.innerHTML = '<div class="card" style="text-align:center;color:var(--text-muted);">暂无匹配的薄弱点记录</div>';
         return;
       }
 
@@ -1466,8 +1929,7 @@
           if (!item) return;
           item.reviews = (item.reviews || 0) + 1;
           item.lastReviewed = getLocalDateStr();
-          saveData();
-          renderWeaknesses();
+          saveData(); renderWeaknesses();
           showToast('已记录一次复习');
         });
       });
@@ -1477,9 +1939,7 @@
           const item = state.weaknesses.find(x => x.id === btn.dataset.master);
           if (!item) return;
           item.mastered = !item.mastered;
-          saveData();
-          renderWeaknesses();
-          renderStats();
+          saveData(); renderWeaknesses(); renderStats();
         });
       });
 
@@ -1502,9 +1962,7 @@
         btn.addEventListener('click', () => {
           if (!confirm('确定删除这条薄弱点记录吗？')) return;
           state.weaknesses = state.weaknesses.filter(x => x.id !== btn.dataset.del);
-          saveData();
-          renderWeaknesses();
-          renderStats();
+          saveData(); renderWeaknesses(); renderStats();
         });
       });
     }
@@ -1532,21 +1990,12 @@
         if (item) Object.assign(item, { book, title, detail, tags });
       } else {
         state.weaknesses.unshift({
-          id: `w-${Date.now()}`,
-          book,
-          title,
-          detail,
-          tags,
-          reviews: 0,
-          lastReviewed: '',
-          mastered: false,
-          createdAt: getLocalDateStr()
+          id: 'w-' + Date.now(), book, title, detail, tags,
+          reviews: 0, lastReviewed: '', mastered: false, createdAt: getLocalDateStr()
         });
       }
       document.getElementById('addWeakCard').style.display = 'none';
-      saveData();
-      renderWeaknesses();
-      renderStats();
+      saveData(); renderWeaknesses(); renderStats();
       showToast('薄弱点已保存');
     });
 
@@ -1560,13 +2009,13 @@
       });
     });
 
-    // Calculators
+    /* Calculators */
     document.querySelectorAll('#calcTabs .chip').forEach(chip => {
       chip.addEventListener('click', () => {
         document.querySelectorAll('#calcTabs .chip').forEach(c => c.classList.remove('active'));
         chip.classList.add('active');
         document.querySelectorAll('.calc-pane').forEach(p => p.style.display = 'none');
-        document.getElementById(`calc-${chip.dataset.calc}`).style.display = 'block';
+        document.getElementById('calc-' + chip.dataset.calc).style.display = 'block';
       });
     });
 
@@ -1576,20 +2025,11 @@
     }
 
     function calcWheat() {
-      const pct = num('w_pct');
-      const altKg = pct * 10;
-      const cornAme = num('w_cornAme');
-      const cornPrice = num('w_cornPrice');
-      const altPrice = num('w_altPrice');
-      const altAmeNo = num('w_altAmeNo');
-      const altAmeEnz = num('w_altAmeEnz');
-      const enzCost = num('w_enzCost');
-      const oilPrice = num('w_oilPrice');
-      const oilNet = num('w_oilNet');
-      const cornCp = num('w_cornCp');
-      const altCp = num('w_altCp');
-      const sbmPrice = num('w_sbmPrice');
-      const sbmCp = num('w_sbmCp');
+      const pct = num('w_pct'), altKg = pct * 10;
+      const cornAme = num('w_cornAme'), cornPrice = num('w_cornPrice');
+      const altPrice = num('w_altPrice'), altAmeNo = num('w_altAmeNo'), altAmeEnz = num('w_altAmeEnz');
+      const enzCost = num('w_enzCost'), oilPrice = num('w_oilPrice'), oilNet = num('w_oilNet');
+      const cornCp = num('w_cornCp'), altCp = num('w_altCp'), sbmPrice = num('w_sbmPrice'), sbmCp = num('w_sbmCp');
 
       const gapNo = (cornAme - altAmeNo) * (pct / 100);
       const gapEnz = (cornAme - altAmeEnz) * (pct / 100);
@@ -1608,31 +2048,19 @@
 
       document.getElementById('res-wheat').innerHTML = `
         <div class="result-grid">
-          <div class="res-item">
-            <div class="res-label">不加酶 / 加酶 AME 缺口</div>
-            <div class="res-val">${fmtNum(gapNo, 1)} / ${fmtNum(gapEnz, 1)} kcal/kg</div>
-          </div>
-          <div class="res-item">
-            <div class="res-label">加酶方案需补豆油</div>
-            <div class="res-val">${fmtNum(oilKgEnz, 2)} kg/吨</div>
-          </div>
-          <div class="res-item">
-            <div class="res-label">纯能量净节省（含酶+补油）</div>
-            <div class="res-val ${netSaveNoProt < 0 ? 'neg' : ''}">${netSaveNoProt >= 0 ? '+' : ''}${fmtNum(netSaveNoProt, 0)} VND/吨</div>
-          </div>
-          <div class="res-item">
-            <div class="res-label">含蛋白折算净节省</div>
-            <div class="res-val ${netSaveWithProt < 0 ? 'neg' : ''}">${netSaveWithProt >= 0 ? '+' : ''}${fmtNum(netSaveWithProt, 0)} VND/吨</div>
-          </div>
+          <div class="res-item"><div class="res-label">不加酶 / 加酶 AME 缺口</div><div class="res-val">${fmtNum(gapNo, 1)} / ${fmtNum(gapEnz, 1)} kcal/kg</div></div>
+          <div class="res-item"><div class="res-label">加酶方案需补豆油</div><div class="res-val">${fmtNum(oilKgEnz, 2)} kg/吨</div></div>
+          <div class="res-item"><div class="res-label">纯能量净节省（含酶+补油）</div><div class="res-val ${netSaveNoProt < 0 ? 'neg' : ''}">${netSaveNoProt >= 0 ? '+' : ''}${fmtNum(netSaveNoProt, 0)} VND/吨</div></div>
+          <div class="res-item"><div class="res-label">含蛋白折算净节省</div><div class="res-val ${netSaveWithProt < 0 ? 'neg' : ''}">${netSaveWithProt >= 0 ? '+' : ''}${fmtNum(netSaveWithProt, 0)} VND/吨</div></div>
         </div>
         <div class="calc-note">
           直接价差节省 <strong>${fmtNum(directSave, 0)}</strong> VND/吨，补油花去 <strong>${fmtNum(oilCostEnz, 0)}</strong> VND/吨；折算豆粕空间约 <strong>${fmtNum(equivSbmKg, 2)}</strong> kg/吨（约 ${fmtNum(protCredit, 0)} VND/吨）。<br/>
-          酶制剂盈亏平衡释放：至少需真实释放 <strong>${fmtNum(breakevenAme, 2)} kcal/kg AME</strong>（当前每 1 kcal/kg 豆油补能成本 ≈ ${fmtNum(costPerKcalTon, 0)} VND/吨）。
+          酶制剂盈亏平衡：至少需真实释放 <strong>${fmtNum(breakevenAme, 2)} kcal/kg AME</strong>（当前每 1 kcal/kg 豆油补能 ≈ ${fmtNum(costPerKcalTon, 0)} VND/吨）。
         </div>
       `;
       return {
         label: `替代补能 (${pct}%)`,
-        summary: `加酶AME缺口 ${fmtNum(gapEnz, 1)} kcal/kg | 补油 ${fmtNum(oilKgEnz, 2)} kg/t | 纯能量净省 ${fmtNum(netSaveNoProt, 0)} VND/t | 含蛋白净省 ${fmtNum(netSaveWithProt, 0)} VND/t | 酶盈亏平衡 ${fmtNum(breakevenAme, 2)} kcal/kg`
+        summary: `加酶AME缺口 ${fmtNum(gapEnz, 1)} kcal/kg | 补油 ${fmtNum(oilKgEnz, 2)} kg/t | 纯能量净省 ${fmtNum(netSaveNoProt, 0)} VND/t | 含蛋白净省 ${fmtNum(netSaveWithProt, 0)} VND/t`
       };
     }
 
@@ -1642,37 +2070,22 @@
       const starch = num('n_starch');
       const gap = nfe - starch;
       let tip = '差值较小，可利用淀粉占比高。';
-      if (gap >= 25) tip = '⚠ 差值极高：NFE 中混入大量未计入粗纤维的半纤维素/果胶等细胞壁成分，切勿按高淀粉原料给能。';
-      else if (gap >= 12) tip = '差值中等：建议核查非淀粉多糖（NSP）与低聚糖水平，必要时配靶向酶。';
+      if (gap >= 25) tip = '差值极高：NFE 中混入大量半纤维素/果胶等非淀粉成分，切勿按高淀粉原料给能。';
+      else if (gap >= 12) tip = '差值中等：建议核查 NSP 与低聚糖水平，必要时匹配靶向酶。';
 
       document.getElementById('res-nfe').innerHTML = `
         <div class="result-grid">
-          <div class="res-item">
-            <div class="res-label">无氮浸出物（NFE）</div>
-            <div class="res-val">${fmtNum(nfe, 1)}%</div>
-          </div>
-          <div class="res-item">
-            <div class="res-label">NFE − 实测总淀粉 差值</div>
-            <div class="res-val ${gap >= 25 ? 'warn' : ''}">${fmtNum(gap, 1)}%</div>
-          </div>
+          <div class="res-item"><div class="res-label">无氮浸出物（NFE）</div><div class="res-val">${fmtNum(nfe, 1)}%</div></div>
+          <div class="res-item"><div class="res-label">NFE − 实测总淀粉 差值</div><div class="res-val ${gap >= 25 ? 'warn' : ''}">${fmtNum(gap, 1)}%</div></div>
         </div>
-        <div class="calc-note">${name}诊断：${tip}</div>
+        <div class="calc-note">${escapeHtml(name)}诊断：${tip}</div>
       `;
-      return {
-        label: `NFE缺口 (${name})`,
-        summary: `NFE ${fmtNum(nfe, 1)}% | 实测淀粉 ${fmtNum(starch, 1)}% | 差值 ${fmtNum(gap, 1)}%`
-      };
+      return { label: `NFE缺口 (${name})`, summary: `NFE ${fmtNum(nfe, 1)}% | 实测淀粉 ${fmtNum(starch, 1)}% | 差值 ${fmtNum(gap, 1)}%` };
     }
 
     function calcStarch() {
-      const pct = num('s_pct');
-      const starchPct = num('s_starch');
-      const digNorm = num('s_digNorm');
-      const digAct = num('s_digAct');
-      const kcal = num('s_kcal');
-      const oilNet = num('s_oilNet');
-      const oilDiff = num('s_oilDiff');
-
+      const pct = num('s_pct'), starchPct = num('s_starch'), digNorm = num('s_digNorm'), digAct = num('s_digAct');
+      const kcal = num('s_kcal'), oilNet = num('s_oilNet'), oilDiff = num('s_oilDiff');
       const starchGkg = (pct / 100) * (starchPct / 100) * 1000;
       const digDrop = digNorm - digAct;
       const ameLoss = starchGkg * (digDrop / 100) * kcal;
@@ -1681,152 +2094,89 @@
 
       document.getElementById('res-starch').innerHTML = `
         <div class="result-grid">
-          <div class="res-item">
-            <div class="res-label">谷物贡献淀粉量</div>
-            <div class="res-val">${fmtNum(starchGkg, 1)} g/kg</div>
-          </div>
-          <div class="res-item">
-            <div class="res-label">全价料 AME 损失</div>
-            <div class="res-val ${ameLoss > 0 ? 'neg' : ''}">${fmtNum(ameLoss, 1)} kcal/kg</div>
-          </div>
-          <div class="res-item">
-            <div class="res-label">等效需补豆油</div>
-            <div class="res-val">${fmtNum(oilNeeded, 2)} kg/吨</div>
-          </div>
-          <div class="res-item">
-            <div class="res-label">隐性增加成本</div>
-            <div class="res-val ${hiddenCost > 0 ? 'neg' : ''}">${fmtNum(hiddenCost, 0)} VND/吨</div>
-          </div>
+          <div class="res-item"><div class="res-label">谷物贡献淀粉量</div><div class="res-val">${fmtNum(starchGkg, 1)} g/kg</div></div>
+          <div class="res-item"><div class="res-label">全价料 AME 损失</div><div class="res-val ${ameLoss > 0 ? 'neg' : ''}">${fmtNum(ameLoss, 1)} kcal/kg</div></div>
+          <div class="res-item"><div class="res-label">等效需补豆油</div><div class="res-val">${fmtNum(oilNeeded, 2)} kg/吨</div></div>
+          <div class="res-item"><div class="res-label">隐性增加成本</div><div class="res-val ${hiddenCost > 0 ? 'neg' : ''}">${fmtNum(hiddenCost, 0)} VND/吨</div></div>
         </div>
-        <div class="calc-note">消化率变动：${fmtNum(digDrop, 1)} 个百分点。育雏期若未顾及酶系发育滞后或粉碎过粗，账面低价料容易在这里暗亏。</div>
+        <div class="calc-note">消化率下降 ${fmtNum(digDrop, 1)} 个百分点。粉碎过粗、育雏酶系滞后或肠道球虫损伤极易造成此项暗亏。</div>
       `;
-      return {
-        label: '淀粉消化率成本',
-        summary: `淀粉 ${fmtNum(starchGkg, 1)} g/kg | 消化率降 ${fmtNum(digDrop, 1)}% | 损失 ${fmtNum(ameLoss, 1)} kcal/kg | 需补油 ${fmtNum(oilNeeded, 2)} kg/t | 隐性成本 ${fmtNum(hiddenCost, 0)} VND/t`
-      };
+      return { label: '淀粉消化率成本', summary: `淀粉 ${fmtNum(starchGkg, 1)} g/kg | 损失 ${fmtNum(ameLoss, 1)} kcal/kg | 隐性成本 ${fmtNum(hiddenCost, 0)} VND/t` };
     }
 
     function calcFcr() {
       const nameA = document.getElementById('f_nameA').value.trim() || 'A料';
       const nameB = document.getElementById('f_nameB').value.trim() || 'B料';
-      const priceA = num('f_priceA');
-      const priceB = num('f_priceB');
-      const fcrA = num('f_fcrA');
-      const fcrB = num('f_fcrB');
-      const costA = priceA * fcrA;
-      const costB = priceB * fcrB;
-      const diff = costA - costB;
+      const priceA = num('f_priceA'), priceB = num('f_priceB'), fcrA = num('f_fcrA'), fcrB = num('f_fcrB');
+      const costA = priceA * fcrA, costB = priceB * fcrB, diff = costA - costB;
       const critA = priceA > 0 ? costB / priceA : 0;
-
-      const bags = num('f_bags');
-      const birds = num('f_birds');
-      const days = num('f_days');
+      const bags = num('f_bags'), birds = num('f_birds'), days = num('f_days');
       let intakeNote = '';
       if (bags > 0 && birds > 0 && days > 0) {
         const adfi = (bags * 25 * 1000) / birds / days;
-        intakeNote = `<br/>25kg料包折算采食量：共 ${fmtNum(bags * 25, 0)} kg，日均采食约 <strong>${fmtNum(adfi, 1)} g/只/天</strong>。`;
+        intakeNote = `<br/>25kg料包折算：总料 ${fmtNum(bags * 25, 0)} kg，日均采食约 <strong>${fmtNum(adfi, 1)} g/只/天</strong>。`;
       }
 
       document.getElementById('res-fcr').innerHTML = `
         <div class="result-grid">
-          <div class="res-item">
-            <div class="res-label">${escapeHtml(nameA)} 增重成本</div>
-            <div class="res-val">${fmtNum(costA, 0)} VND/kg</div>
-          </div>
-          <div class="res-item">
-            <div class="res-label">${escapeHtml(nameB)} 增重成本</div>
-            <div class="res-val">${fmtNum(costB, 0)} VND/kg</div>
-          </div>
-          <div class="res-item">
-            <div class="res-label">A 较 B 每公斤增重差额</div>
-            <div class="res-val ${diff > 0 ? 'neg' : ''}">${diff > 0 ? '+' : ''}${fmtNum(diff, 0)} VND/kg</div>
-          </div>
-          <div class="res-item">
-            <div class="res-label">${escapeHtml(nameA)} 打平临界 FCR</div>
-            <div class="res-val warn">${fmtNum(critA, 3)}</div>
-          </div>
+          <div class="res-item"><div class="res-label">${escapeHtml(nameA)} 增重成本</div><div class="res-val">${fmtNum(costA, 0)} VND/kg</div></div>
+          <div class="res-item"><div class="res-label">${escapeHtml(nameB)} 增重成本</div><div class="res-val">${fmtNum(costB, 0)} VND/kg</div></div>
+          <div class="res-item"><div class="res-label">A 较 B 每公斤增重差额</div><div class="res-val ${diff > 0 ? 'neg' : ''}">${diff > 0 ? '+' : ''}${fmtNum(diff, 0)} VND/kg</div></div>
+          <div class="res-item"><div class="res-label">${escapeHtml(nameA)} 打平临界 FCR</div><div class="res-val warn">${fmtNum(critA, 3)}</div></div>
         </div>
-        <div class="calc-note">${diff <= 0 ? `${escapeHtml(nameA)} 更划算（每 kg 增重省 ${fmtNum(Math.abs(diff), 0)} VND）` : `${escapeHtml(nameB)} 账面更省（${escapeHtml(nameA)} 需将 FCR 压至 ${fmtNum(critA, 3)} 以下才可打平）`}。${intakeNote}</div>
+        <div class="calc-note">${diff <= 0 ? `${escapeHtml(nameA)} 更划算（每 kg 增重省 ${fmtNum(Math.abs(diff), 0)} VND）` : `${escapeHtml(nameB)} 更省（${escapeHtml(nameA)} 需将 FCR 压至 ${fmtNum(critA, 3)} 以下才打平）`}。${intakeNote}</div>
       `;
-      return {
-        label: `FCR对比 (${nameA} vs ${nameB})`,
-        summary: `${nameA} ${fmtNum(costA, 0)} vs ${nameB} ${fmtNum(costB, 0)} VND/kg增重 | 差额 ${fmtNum(diff, 0)} | ${nameA}临界FCR ${fmtNum(critA, 3)}`
-      };
+      return { label: `FCR对比 (${nameA} vs ${nameB})`, summary: `${nameA} ${fmtNum(costA, 0)} vs ${nameB} ${fmtNum(costB, 0)} VND/kg | 临界FCR ${fmtNum(critA, 3)}` };
     }
 
-    function bindCalcInputs(paneId, fn) {
-      document.querySelectorAll(`#${paneId} input`).forEach(inp => {
-        inp.addEventListener('input', fn);
+    ['wheat', 'nfe', 'starch', 'fcr'].forEach(k => {
+      const fnMap = { wheat: calcWheat, nfe: calcNfe, starch: calcStarch, fcr: calcFcr };
+      document.querySelectorAll('#calc-' + k + ' input').forEach(inp => inp.addEventListener('input', fnMap[k]));
+    });
+
+    document.querySelectorAll('[data-save-snap]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const type = btn.dataset.saveSnap;
+        const data = type === 'wheat' ? calcWheat() : type === 'nfe' ? calcNfe() : type === 'starch' ? calcStarch() : calcFcr();
+        state.snapshots.unshift({
+          id: 'sn-' + Date.now(),
+          time: `${getLocalDateStr()} ${new Date().toTimeString().slice(0, 5)}`,
+          label: data.label,
+          summary: data.summary
+        });
+        if (state.snapshots.length > 30) state.snapshots.length = 30;
+        saveData(); renderSnapshots();
+        showToast('已保存测算快照');
       });
-    }
-    bindCalcInputs('calc-wheat', calcWheat);
-    bindCalcInputs('calc-nfe', calcNfe);
-    bindCalcInputs('calc-starch', calcStarch);
-    bindCalcInputs('calc-fcr', calcFcr);
+    });
 
     document.getElementById('presetWheatBtn').addEventListener('click', () => {
-      document.getElementById('w_pct').value = 10;
-      document.getElementById('w_cornAme').value = 3300;
-      document.getElementById('w_cornPrice').value = 6800;
-      document.getElementById('w_altPrice').value = 6200;
-      document.getElementById('w_altAmeNo').value = 3050;
-      document.getElementById('w_altAmeEnz').value = 3200;
-      document.getElementById('w_enzCost').value = 15000;
-      document.getElementById('w_oilPrice').value = 28000;
-      document.getElementById('w_oilNet').value = 5500;
-      document.getElementById('w_cornCp').value = 8.0;
-      document.getElementById('w_altCp').value = 11.5;
-      document.getElementById('w_sbmPrice').value = 10500;
+      document.getElementById('w_pct').value = 10; document.getElementById('w_cornAme').value = 3300;
+      document.getElementById('w_cornPrice').value = 6800; document.getElementById('w_altPrice').value = 6200;
+      document.getElementById('w_altAmeNo').value = 3050; document.getElementById('w_altAmeEnz').value = 3200;
+      document.getElementById('w_enzCost').value = 15000; document.getElementById('w_oilPrice').value = 28000;
+      document.getElementById('w_oilNet').value = 5500; document.getElementById('w_cornCp').value = 8.0;
+      document.getElementById('w_altCp').value = 11.5; document.getElementById('w_sbmPrice').value = 10500;
       document.getElementById('w_sbmCp').value = 46.0;
-      calcWheat();
-      showToast('已载入小麦替代玉米默认参数');
+      calcWheat(); showToast('已载入小麦替代默认参数');
     });
-
     document.getElementById('presetCornNfeBtn').addEventListener('click', () => {
-      document.getElementById('n_name').value = '玉米';
-      document.getElementById('n_moist').value = 13.0;
-      document.getElementById('n_cp').value = 8.0;
-      document.getElementById('n_ee').value = 3.5;
-      document.getElementById('n_ash').value = 1.3;
-      document.getElementById('n_cf').value = 2.2;
-      document.getElementById('n_starch').value = 62.0;
-      calcNfe();
+      document.getElementById('n_name').value = '玉米'; document.getElementById('n_moist').value = 13.0;
+      document.getElementById('n_cp').value = 8.0; document.getElementById('n_ee').value = 3.5;
+      document.getElementById('n_ash').value = 1.3; document.getElementById('n_cf').value = 2.2;
+      document.getElementById('n_starch').value = 62.0; calcNfe();
     });
-
     document.getElementById('presetDdgsNfeBtn').addEventListener('click', () => {
-      document.getElementById('n_name').value = '玉米 DDGS';
-      document.getElementById('n_moist').value = 11.0;
-      document.getElementById('n_cp').value = 26.5;
-      document.getElementById('n_ee').value = 8.5;
-      document.getElementById('n_ash').value = 4.5;
-      document.getElementById('n_cf').value = 7.5;
-      document.getElementById('n_starch').value = 5.0;
-      calcNfe();
+      document.getElementById('n_name').value = '玉米 DDGS'; document.getElementById('n_moist').value = 11.0;
+      document.getElementById('n_cp').value = 26.5; document.getElementById('n_ee').value = 8.5;
+      document.getElementById('n_ash').value = 4.5; document.getElementById('n_cf').value = 7.5;
+      document.getElementById('n_starch').value = 5.0; calcNfe();
     });
-
-    window.saveSnapshot = function(type) {
-      let data = null;
-      if (type === 'wheat') data = calcWheat();
-      else if (type === 'nfe') data = calcNfe();
-      else if (type === 'starch') data = calcStarch();
-      else if (type === 'fcr') data = calcFcr();
-      if (!data) return;
-      state.snapshots.unshift({
-        id: `sn-${Date.now()}`,
-        time: `${getLocalDateStr()} ${new Date().toTimeString().slice(0, 5)}`,
-        label: data.label,
-        summary: data.summary
-      });
-      if (state.snapshots.length > 30) state.snapshots.length = 30;
-      saveData();
-      renderSnapshots();
-      showToast('已保存测算快照');
-    };
 
     function renderSnapshots() {
       const el = document.getElementById('snapshotList');
       if (!state.snapshots.length) {
-        el.innerHTML = `<div style="font-size:13px;color:var(--text-muted);">暂无快照，在上方任一计算器中点击“保存当前测算快照”即可记录。</div>`;
+        el.innerHTML = '<div style="font-size:13px;color:var(--text-muted);">暂无快照，在上方任一计算器点击“保存当前测算快照”即可记录。</div>';
         return;
       }
       el.innerHTML = state.snapshots.map(s => `
@@ -1838,12 +2188,10 @@
           <button class="btn btn-danger btn-sm" data-del-snap="${escapeHtml(s.id)}">删除</button>
         </div>
       `).join('');
-
       el.querySelectorAll('[data-del-snap]').forEach(btn => {
         btn.addEventListener('click', () => {
           state.snapshots = state.snapshots.filter(x => x.id !== btn.dataset.delSnap);
-          saveData();
-          renderSnapshots();
+          saveData(); renderSnapshots();
         });
       });
     }
@@ -1851,12 +2199,10 @@
     document.getElementById('clearSnapBtn').addEventListener('click', () => {
       if (!state.snapshots.length) return;
       if (!confirm('确定清空全部测算快照吗？')) return;
-      state.snapshots = [];
-      saveData();
-      renderSnapshots();
+      state.snapshots = []; saveData(); renderSnapshots();
     });
 
-    // Review & Backup
+    /* Review & Backup */
     function renderReview() {
       const today = getLocalDateStr();
       const doneDays = Object.values(state.checkins).filter(v => v && v.done).length;
@@ -1869,53 +2215,29 @@
         if (c.status === 'done') doneCh++;
         if (c.status === 'doing') doingList.push(`${b.name} ${c.title}`);
       }));
+      const qs = getQuizStats();
       const openWeak = state.weaknesses.filter(w => !w.mastered);
       const latestSnap = state.snapshots[0];
 
       const lines = [
-        `【禽料配方师 6 个月计划 · 学习复盘】`,
+        '【禽料配方师 6 个月计划 · 学习复盘】',
         `日期：${today}`,
-        `总进度：${doneDays} / 180 天（连续 ${streak} 天）｜章节：${doneCh} / ${totalCh}`,
+        `总进度：${doneDays} / 180 天（连续 ${streak} 天）｜章节：${doneCh} / ${totalCh}｜答题卡：${qs.answered} / ${qs.total} 题`,
         `当前进行中：${doingList.length ? doingList.join('；') : '无'}`,
         `今日学习时长：${todayRec.minutes || 0} 分钟`,
         `今日任务：${todayRec.topic || '（未填写）'}`,
         `今日总结：\n${todayRec.note || '（未填写）'}`,
-        ``,
+        '',
         `待复习薄弱点（${openWeak.length} 条，展示前 5 条）：`,
-        ...(openWeak.slice(0, 5).map((w, i) => `${i + 1}. [${w.book}] ${w.title}（已复习 ${w.reviews || 0} 次）`) || []),
+        ...(openWeak.length ? openWeak.slice(0, 5).map((w, i) => `${i + 1}. [${w.book}] ${w.title}（已复习 ${w.reviews || 0} 次）`) : ['暂无待复习薄弱点'])
       ];
-      if (!openWeak.length) lines.push('暂无待复习薄弱点');
-
-      if (latestSnap) {
-        lines.push('', `最近测算快照（${latestSnap.time}）：`, `${latestSnap.label} — ${latestSnap.summary}`);
-      }
+      if (latestSnap) lines.push('', `最近测算快照（${latestSnap.time}）：`, `${latestSnap.label} — ${latestSnap.summary}`);
       document.getElementById('reviewOutput').value = lines.join('\n');
     }
 
     document.getElementById('copyReviewBtn').addEventListener('click', () => {
-      const text = document.getElementById('reviewOutput').value;
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(() => showToast('复盘文本已复制')).catch(() => fallbackCopy(text));
-      } else {
-        fallbackCopy(text);
-      }
+      copyText(document.getElementById('reviewOutput').value, '复盘文本已复制');
     });
-
-    function fallbackCopy(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast('复盘文本已复制');
-      } catch (e) {
-        showToast('请长按文本框手动全选复制');
-      }
-      document.body.removeChild(ta);
-    }
 
     document.getElementById('exportJsonBtn').addEventListener('click', () => {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8' });
@@ -1923,9 +2245,7 @@
       const a = document.createElement('a');
       a.href = url;
       a.download = `poultry-tracker-backup-${getLocalDateStr()}.json`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
       URL.revokeObjectURL(url);
       showToast('JSON 备份已开始下载');
     });
@@ -1937,18 +2257,17 @@
       reader.onload = () => {
         try {
           const parsed = JSON.parse(String(reader.result));
-          if (!parsed || !Array.isArray(parsed.books)) {
-            return showToast('JSON 格式不匹配，导入失败');
-          }
+          if (!parsed || !Array.isArray(parsed.books)) return showToast('JSON 格式不匹配，导入失败');
           if (!confirm('导入将覆盖当前设备的记录，确定继续吗？')) return;
           state = {
             checkins: parsed.checkins || {},
             books: parsed.books,
             weaknesses: Array.isArray(parsed.weaknesses) ? parsed.weaknesses : [],
-            snapshots: Array.isArray(parsed.snapshots) ? parsed.snapshots : []
+            snapshots: Array.isArray(parsed.snapshots) ? parsed.snapshots : [],
+            quizAnswers: parsed.quizAnswers && typeof parsed.quizAnswers === 'object' ? parsed.quizAnswers : {},
+            customQuizzes: parsed.customQuizzes && typeof parsed.customQuizzes === 'object' ? parsed.customQuizzes : {}
           };
-          saveData();
-          refreshAll();
+          saveData(); refreshAll();
           showToast('备份已成功恢复');
         } catch (err) {
           showToast('无法解析该 JSON 文件');
@@ -1962,8 +2281,7 @@
     document.getElementById('resetDataBtn').addEventListener('click', () => {
       if (!confirm('确定清空当前所有自定义数据并恢复初始状态吗？建议先导出 JSON 备份。')) return;
       state = createDefaultData();
-      saveData();
-      refreshAll();
+      saveData(); refreshAll();
       showToast('已恢复初始状态');
     });
 
@@ -1971,12 +2289,10 @@
       renderStats();
       renderCalendar();
       renderDayEditor();
+      renderQuizModule();
       renderCurriculum();
       renderWeaknesses();
-      calcWheat();
-      calcNfe();
-      calcStarch();
-      calcFcr();
+      calcWheat(); calcNfe(); calcStarch(); calcFcr();
       renderSnapshots();
       renderReview();
     }
